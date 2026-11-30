@@ -209,7 +209,20 @@ add_action( 'approach_news_send_batch', function () {
 	}
 	$table = approach_news_subs_table();
 	$batch = array_slice( $q['subs'], (int) $q['pos'], 40 );
-	$subj  = sprintf( /* translators: %s: site name */ __( 'This week in tax: %s', 'approach-news' ), get_the_title( $q['posts'][0] ) );
+	// The first post may be deleted or trashed while the queue is still sending: fall back through
+	// the other posts, then to the site name, so nobody receives a blank subject.
+	$head = '';
+	foreach ( (array) $q['posts'] as $pid ) {
+		$title = trim( wp_strip_all_tags( get_the_title( $pid ) ) );
+		if ( '' !== $title ) {
+			$head = $title;
+			break;
+		}
+	}
+	if ( '' === $head ) {
+		$head = get_bloginfo( 'name' );
+	}
+	$subj  = sprintf( /* translators: %s: article title */ __( 'This week in tax: %s', 'approach-news' ), $head );
 	$body  = approach_news_digest_body( $q['posts'] );
 	foreach ( $batch as $sid ) {
 		$sub = $wpdb->get_row( $wpdb->prepare( "SELECT email, token, status FROM {$table} WHERE id = %d", $sid ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared

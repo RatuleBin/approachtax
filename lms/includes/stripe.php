@@ -99,7 +99,7 @@ function approach_lms_create_checkout( $course, $buyer, $return_url = '' ) {
 					'unit_amount'  => $price,
 					'product_data' => array(
 						'name'        => wp_strip_all_tags( $course->post_title ),
-						'description' => wp_strip_all_tags( get_the_excerpt( $course ) ) ? mb_substr( wp_strip_all_tags( get_the_excerpt( $course ) ), 0, 300 ) : null,
+						'description' => wp_strip_all_tags( get_the_excerpt( $course ) ) ? approach_lms_substr( wp_strip_all_tags( get_the_excerpt( $course ) ), 300 ) : null,
 					),
 				),
 			),
@@ -107,8 +107,8 @@ function approach_lms_create_checkout( $course, $buyer, $return_url = '' ) {
 		'metadata'            => array(
 			'course_id'  => (string) $course_id,
 			'user_id'    => (string) (int) $buyer['user_id'],
-			'name'       => mb_substr( $buyer['name'], 0, 190 ),
-			'phone'      => mb_substr( $buyer['phone'], 0, 60 ),
+			'name'       => approach_lms_substr( $buyer['name'], 190 ),
+			'phone'      => approach_lms_substr( $buyer['phone'], 60 ),
 			'token_hash' => hash( 'sha256', $token ),
 			'site'       => home_url(),
 		),
