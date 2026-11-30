@@ -33,8 +33,12 @@ EDITING THE BUILT-IN HOMEPAGE
 - Programs section: built automatically from the courses in Approach LMS > Courses (newest first). The first 3 show;
   a "Load more programs" button reveals older ones. Prices and Enroll / Open course / Enrollment closed come from the plugin.
   Optional hand-designed cards: approach_programs() in inc/content.php.
-- Reviews section: shows the Trustindex "Widgets for Google Reviews" plugin ([trustindex no-registration=google]) when it is active.
+- Reviews section: the APPROACH TAX LLC Google listing (cid 10596074365121315011). Shows the Trustindex
+  "Widgets for Google Reviews" plugin ([trustindex no-registration=google]) when it is active.
   Otherwise it uses a pasted embed code, a Google API key, or reviews typed in Customize > "Approach: contact & social".
+  With no API key it shows the three most recent real Google reviews and 5.0 / 89 as the summary; those are the
+  defaults of approach_google_manual_reviews() and approach_google_rating / approach_google_count. Add a Places API
+  key in the Customizer to pull all reviews live (Google returns up to 5 per place).
 - FAQs, stats and headings: inc/content.php and front-page.php.
 
 STUDENT DASHBOARD

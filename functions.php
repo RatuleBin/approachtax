@@ -198,9 +198,9 @@ function approach_customize_register( $wp_customize ) {
 		'section'     => 'approach_links',
 		'type'        => 'textarea',
 	) );
-	$wp_customize->add_setting( 'approach_google_rating', array( 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ) );
+	$wp_customize->add_setting( 'approach_google_rating', array( 'default' => '5.0', 'sanitize_callback' => 'sanitize_text_field' ) );
 	$wp_customize->add_control( 'approach_google_rating', array( 'label' => __( 'Google rating shown (e.g. 4.9, optional)', 'approach-tax' ), 'section' => 'approach_links', 'type' => 'text' ) );
-	$wp_customize->add_setting( 'approach_google_count', array( 'default' => '', 'sanitize_callback' => 'absint' ) );
+	$wp_customize->add_setting( 'approach_google_count', array( 'default' => '89', 'sanitize_callback' => 'absint' ) );
 	$wp_customize->add_control( 'approach_google_count', array( 'label' => __( 'Number of Google reviews (optional)', 'approach-tax' ), 'section' => 'approach_links', 'type' => 'number' ) );
 	$wp_customize->add_setting( 'approach_google_manual_reviews', array( 'default' => approach_google_manual_default(), 'sanitize_callback' => 'sanitize_textarea_field' ) );
 	$wp_customize->add_control( 'approach_google_manual_reviews', array(

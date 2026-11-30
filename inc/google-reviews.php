@@ -9,13 +9,22 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-/** The business shown in the widget (from the Google Maps link). */
+/**
+ * The Google listing shown in the widget: APPROACH TAX LLC
+ * https://maps.app.goo.gl/VH5nugVx1Wpn7eoe8
+ *
+ * 'address' is what keeps the Place ID lookup on this exact listing (a name-only search can settle on
+ * a similarly named business nearby). 'cid' and 'ftid' come straight from the Maps link and are used
+ * for the "See all reviews" / "Write a review" links.
+ */
 function approach_google_place() {
 	return array(
-		'name' => 'Leena Professional Services',
-		'lat'  => 28.5327891,
-		'lng'  => -81.4577239,
-		'cid'  => '12416753123021832333', // from the Maps link; opens the listing even without a Place ID
+		'name'    => 'APPROACH TAX LLC',
+		'address' => '773 S Kirkman Rd, Suite 101E, Orlando, FL 32811',
+		'lat'     => 28.5326607,
+		'lng'     => -81.4593323,
+		'cid'     => '10596074365121315011', // decimal form of the maps link's 0x930cd17ea2adc0c3
+		'ftid'    => '0x228321caa95de653:0x930cd17ea2adc0c3',
 	);
 }
 
@@ -35,18 +44,22 @@ function approach_google_place_id( $key ) {
 		return $saved;
 	}
 	$place = approach_google_place();
-	$res   = wp_remote_post( 'https://places.googleapis.com/v1/places:searchText', array(
+
+	// Search by name + street address, biased tightly to the map position. The address is what keeps
+	// this on the right listing: a name-only search can settle on a similarly named business nearby.
+	$text = $place['name'] . ( ! empty( $place['address'] ) ? ', ' . $place['address'] : '' );
+	$res  = wp_remote_post( 'https://places.googleapis.com/v1/places:searchText', array(
 		'timeout' => 10,
 		'headers' => array(
 			'Content-Type'     => 'application/json',
 			'X-Goog-Api-Key'   => $key,
-			'X-Goog-FieldMask' => 'places.id,places.displayName',
+			'X-Goog-FieldMask' => 'places.id,places.displayName,places.formattedAddress',
 		),
 		'body'    => wp_json_encode( array(
-			'textQuery'    => $place['name'],
+			'textQuery'    => $text,
 			'locationBias' => array( 'circle' => array(
 				'center' => array( 'latitude' => $place['lat'], 'longitude' => $place['lng'] ),
-				'radius' => 300.0,
+				'radius' => 1000.0,
 			) ),
 			'maxResultCount' => 1,
 		) ),
@@ -65,9 +78,19 @@ function approach_google_place_id( $key ) {
 	return $body['places'][0]['id'];
 }
 
-/** Default manual review (one per line: Name | When | Stars | Review text). Replace with real Google reviews. */
+/**
+ * The reviews shown when no Google API key is set (one per line: Name | When | Stars | Review text).
+ *
+ * These are the three most recent reviews from the APPROACH TAX LLC listing at the time this was
+ * written. With an API key the widget fetches all reviews live instead; these are only the fallback.
+ * Keep them real: never invent a testimonial.
+ */
 function approach_google_manual_default() {
-	return 'Danielle R. | Approach Tax learner | 5 | The lessons made complicated tax concepts feel simple. For the first time, I felt ready—not just for an exam, but for real clients.';
+	return implode( "\n", array(
+		'Jhonny Amazan | 6 days ago | 5 | Best place to take a class tax. Good team and professional. Thank you for teaching me well',
+		'Rhadezaina Buteau | a week ago | 5 | I took this tax class and I\'m 100% satisfied. Everything promised in the marketing was delivered, clear instruction, practical examples, and real value from start to finish.',
+		'Cornet Nahum | a week ago | 5 | This is one of the best decision I made ever to take this class. I don\'t regret any second, the teacher is very humble, comprehensive and understanding. He helps you anytime. Thank you APPROACH TAX',
+	) );
 }
 
 /** Reviews typed into the Customizer (no API key needed). */
@@ -91,8 +114,8 @@ function approach_google_manual_reviews() {
 	if ( ! $reviews ) {
 		return new WP_Error( 'approach_google', 'No reviews entered.' );
 	}
-	$rating = (float) str_replace( ',', '.', (string) get_theme_mod( 'approach_google_rating', '' ) );
-	$count  = (int) get_theme_mod( 'approach_google_count', 0 );
+	$rating = (float) str_replace( ',', '.', (string) get_theme_mod( 'approach_google_rating', '5.0' ) );
+	$count  = (int) get_theme_mod( 'approach_google_count', 89 );
 	$id     = trim( (string) get_theme_mod( 'approach_google_place_id', '' ) );
 	return array(
 		'id'      => $id,
