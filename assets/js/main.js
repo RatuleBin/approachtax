@@ -94,12 +94,48 @@
     var prev = w.querySelector('[data-grw-prev]');
     var next = w.querySelector('[data-grw-next]');
     var nav = w.querySelector('.grw-nav');
+    var dotsBox = w.querySelector('[data-grw-dots]');
+    var cards = Array.prototype.slice.call(track.querySelectorAll('.grw-card'));
+    var dots = [];
+
+    // Distance from one card to the next. Read from computed style: the old code hard-coded 18px
+    // while the CSS gap is 1.1rem (17.6px), so every advance drifted off the card edge.
+    function gap() {
+      var g = parseFloat(getComputedStyle(track).columnGap);
+      return isNaN(g) ? 18 : g;
+    }
+    function advance() {
+      var card = cards[0];
+      return card ? card.getBoundingClientRect().width + gap() : track.clientWidth * 0.8;
+    }
+    function maxScroll() { return Math.max(0, track.scrollWidth - track.clientWidth); }
+
+    function goTo(i) {
+      track.scrollTo({ left: Math.min(i * advance(), maxScroll()), behavior: 'smooth' });
+    }
+
+    // How many distinct scroll positions exist. Showing three of six cards gives four positions
+    // (0, one card along, two along, and the clamped end) — not six, which is why the dots are
+    // counted in pages rather than cards.
+    function pageCount() {
+      var step = advance();
+      if (!step) return 1;
+      return Math.max(1, Math.ceil(maxScroll() / step) + 1);
+    }
+
+    // Which page is in view. Rounding (rather than exact compare) keeps this stable while a smooth
+    // scroll is still settling; the last page is forced once the track hits its end, because the
+    // final step is usually shorter than a full card.
+    function currentIndex() {
+      var step = advance();
+      if (!step) return 0;
+      var last = pageCount() - 1;
+      if (track.scrollLeft >= maxScroll() - 2) return last;
+      return Math.max(0, Math.min(last, Math.round(track.scrollLeft / step)));
+    }
 
     function step(dir) {
-      var card = track.querySelector('.grw-card');
-      var gap = parseFloat(getComputedStyle(track).columnGap) || 18;
-      var by = card ? card.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
-      track.scrollBy({ left: dir * by, behavior: 'smooth' });
+      track.scrollBy({ left: dir * advance(), behavior: 'smooth' });
     }
 
     // Long reviews used to be cut off mid-sentence by -webkit-line-clamp with no way to read the
@@ -129,21 +165,75 @@
       p.insertAdjacentElement('afterend', btn);
     });
 
+    // One dot per page of reviews. They double as a position readout, which the plain arrows did
+    // not give, and they are rebuilt on resize because a narrower screen fits fewer cards.
+    function buildDots() {
+      if (!dotsBox) return;
+      var pages = pageCount();
+      if (pages === dots.length) return;
+      dotsBox.innerHTML = '';
+      dots = [];
+      for (var i = 0; i < pages; i++) {
+        (function (index) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'grw-dot';
+          b.setAttribute('role', 'tab');
+          b.setAttribute('aria-label', 'Page ' + (index + 1) + ' of ' + pages);
+          b.addEventListener('click', function () { goTo(index); });
+          dotsBox.appendChild(b);
+          dots.push(b);
+        })(i);
+      }
+    }
+
     // With one or two reviews every card already fits, so the arrows did nothing when clicked.
     // Hide them (and the whole nav row) unless there is actually something to scroll.
     function sync() {
-      var overflow = track.scrollWidth - track.clientWidth > 4;
+      var overflow = maxScroll() > 4;
       if (nav) nav.hidden = !overflow;
       if (!overflow) return;
+      buildDots();
       var left = track.scrollLeft;
-      var max = track.scrollWidth - track.clientWidth;
+      var max = maxScroll();
       if (prev) prev.disabled = left <= 2;
       if (next) next.disabled = left >= max - 2;
+
+      var idx = currentIndex();
+      dots.forEach(function (d, i) {
+        d.classList.toggle('on', i === idx);
+        d.setAttribute('aria-selected', String(i === idx));
+      });
     }
 
     if (prev) prev.addEventListener('click', function () { step(-1); });
     if (next) next.addEventListener('click', function () { step(1); });
 
+    // Arrow keys and Home/End when the strip has focus: it is already tabbable, so it should behave
+    // like the scroll region it is.
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+      else if (e.key === 'Home') { e.preventDefault(); track.scrollTo({ left: 0, behavior: 'smooth' }); }
+      else if (e.key === 'End') { e.preventDefault(); track.scrollTo({ left: maxScroll(), behavior: 'smooth' }); }
+    });
+
+    // Pointer swipe for touch screens. CSS already sets scroll-snap, but without this a drag on
+    // desktop (where a mouse cannot side-scroll) felt broken.
+    var down = null;
+    track.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      down = { x: e.clientX, left: track.scrollLeft, id: e.pointerId };
+    });
+    track.addEventListener('pointerup', function (e) {
+      if (!down || e.pointerId !== down.id) return;
+      var dx = e.clientX - down.x;
+      down = null;
+      if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+    });
+    track.addEventListener('pointercancel', function () { down = null; });
+
+    buildDots();
     track.addEventListener('scroll', sync, { passive: true });
     window.addEventListener('resize', sync);
     // Web fonts / images can change the width after load, so re-check once the page settles.
