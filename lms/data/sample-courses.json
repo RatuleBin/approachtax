@@ -1,0 +1,538 @@
+[
+ {
+  "slug": "individual-tax-return",
+  "title": "Mastering the Individual Tax Return",
+  "shortTitle": "Individual Tax Return",
+  "instructor": "Approach Tax Education Team",
+  "description": "Build the practical knowledge and confidence to prepare an accurate individual return from intake through filing.",
+  "image": "course-tax.jpeg",
+  "eyebrow": "Most popular",
+  "price": 500,
+  "learners": "570 learners",
+  "modules": [
+   {
+    "id": "foundations",
+    "title": "Tax preparation foundations",
+    "description": "Set up your workflow and understand the complete return process.",
+    "lessons": [
+     {
+      "id": "welcome",
+      "title": "Welcome and course roadmap",
+      "type": "video",
+      "meta": "08:42",
+      "minutes": 10,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": []
+     },
+     {
+      "id": "workflow",
+      "title": "The tax preparation workflow",
+      "type": "video",
+      "meta": "21:18",
+      "minutes": 25,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": []
+     },
+     {
+      "id": "checklist",
+      "title": "Client intake checklist",
+      "type": "pdf",
+      "meta": "PDF · 4 pages",
+      "minutes": 15,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": []
+     }
+    ]
+   },
+   {
+    "id": "income",
+    "title": "Income and filing status",
+    "description": "Classify income correctly and choose the appropriate filing status.",
+    "lessons": [
+     {
+      "id": "filing-status",
+      "title": "Choosing a filing status",
+      "type": "video",
+      "meta": "18:25",
+      "minutes": 30,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": []
+     },
+     {
+      "id": "income-documents",
+      "title": "Understanding W-2 and 1099 forms",
+      "type": "video",
+      "meta": "26:10",
+      "minutes": 30,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": []
+     },
+     {
+      "id": "income-guide",
+      "title": "Income document reference guide",
+      "type": "download",
+      "meta": "Workbook · 1.8 MB",
+      "minutes": 20,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": []
+     }
+    ]
+   },
+   {
+    "id": "deductions",
+    "title": "Adjustments, deductions, and credits",
+    "description": "Apply the rules that can reduce taxable income and tax liability.",
+    "lessons": [
+     {
+      "id": "deductions-video",
+      "title": "Standard vs. itemized deductions",
+      "type": "video",
+      "meta": "24:06",
+      "minutes": 30,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": []
+     },
+     {
+      "id": "credit-matrix",
+      "title": "Common tax credits matrix",
+      "type": "pdf",
+      "meta": "PDF · 6 pages",
+      "minutes": 20,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": []
+     },
+     {
+      "id": "case-study",
+      "title": "Practice case: The Jean family",
+      "type": "document",
+      "meta": "Exercise · 35 min",
+      "minutes": 35,
+      "kind": "check",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": [
+       {
+        "question": "What is the best first step when the facts in a client case are incomplete?",
+        "answers": [
+         "Choose the most favorable result",
+         "Document the missing facts and request supporting information",
+         "Reuse the conclusion from a different client"
+        ],
+        "correct": 1
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "filing",
+    "title": "Review, filing, and client delivery",
+    "description": "Complete quality review and deliver a professional client experience.",
+    "lessons": [
+     {
+      "id": "review",
+      "title": "Quality review before filing",
+      "type": "video",
+      "meta": "17:45",
+      "minutes": 20,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": []
+     },
+     {
+      "id": "review-list",
+      "title": "Final return review checklist",
+      "type": "download",
+      "meta": "Template · 820 KB",
+      "minutes": 15,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": []
+     },
+     {
+      "id": "assessment",
+      "title": "Final knowledge check",
+      "type": "document",
+      "meta": "Assessment · 20 questions",
+      "minutes": 0,
+      "kind": "final",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": [
+       {
+        "question": "Which combination must be satisfied before this course can be marked fully complete?",
+        "answers": [
+         "Opening every lesson once",
+         "Completing the content, required study time, and final exam",
+         "Completing only the final exam"
+        ],
+        "correct": 1
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "credit-system",
+  "title": "Mastering the Credit System",
+  "shortTitle": "Credit System",
+  "instructor": "Approach Tax Education Team",
+  "description": "Understand the credit ecosystem and build a repeatable process for reviewing reports and guiding stronger financial decisions.",
+  "image": "course-credit.jpeg",
+  "eyebrow": "Business essentials",
+  "price": 500,
+  "learners": "14 learners",
+  "modules": [
+   {
+    "id": "credit-basics",
+    "title": "Credit system essentials",
+    "description": "Learn how reporting, scoring, and the three bureaus work together.",
+    "lessons": [
+     {
+      "id": "credit-intro",
+      "title": "How the credit system works",
+      "type": "video",
+      "meta": "16:12",
+      "minutes": 20,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": []
+     },
+     {
+      "id": "score-factors",
+      "title": "The five score factors",
+      "type": "pdf",
+      "meta": "PDF · 5 pages",
+      "minutes": 25,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": []
+     }
+    ]
+   },
+   {
+    "id": "reports",
+    "title": "Reading credit reports",
+    "description": "Review every section of a report and identify actionable issues.",
+    "lessons": [
+     {
+      "id": "report-walkthrough",
+      "title": "Credit report walkthrough",
+      "type": "video",
+      "meta": "28:34",
+      "minutes": 30,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": []
+     },
+     {
+      "id": "audit-sheet",
+      "title": "Credit report audit worksheet",
+      "type": "download",
+      "meta": "Worksheet · 1.2 MB",
+      "minutes": 20,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": []
+     },
+     {
+      "id": "sample-report",
+      "title": "Annotated sample report",
+      "type": "document",
+      "meta": "Case study · 15 min",
+      "minutes": 25,
+      "kind": "check",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": [
+       {
+        "question": "What should happen before recommending an action based on a credit report?",
+        "answers": [
+         "Verify the report data and identify the factors affecting the result",
+         "Dispute every negative item automatically",
+         "Ignore account dates and balances"
+        ],
+        "correct": 0
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "action-plan",
+    "title": "Building an action plan",
+    "description": "Turn report findings into clear, prioritized next steps.",
+    "lessons": [
+     {
+      "id": "plan-video",
+      "title": "Creating a 90-day action plan",
+      "type": "video",
+      "meta": "22:08",
+      "minutes": 25,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": []
+     },
+     {
+      "id": "plan-template",
+      "title": "Client action plan template",
+      "type": "download",
+      "meta": "Template · 940 KB",
+      "minutes": 20,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": []
+     },
+     {
+      "id": "credit-final-exam",
+      "title": "Mastering the Credit System final exam",
+      "type": "document",
+      "meta": "Final exam",
+      "minutes": 0,
+      "kind": "final",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": [
+       {
+        "question": "What is the strongest foundation for a responsible credit action plan?",
+        "answers": [
+         "Verified report data, prioritized factors, and sustainable financial habits",
+         "Disputing every account without reviewing the facts",
+         "Focusing only on opening new credit accounts"
+        ],
+        "correct": 0
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "haitian-pro-traders",
+  "title": "Haitian Pro Traders Hub",
+  "shortTitle": "Pro Traders Hub",
+  "instructor": "Haitian Pro Traders Faculty",
+  "description": "Develop a disciplined trading process through market foundations, chart practice, risk management, and community review.",
+  "image": "course-trading.jpeg",
+  "eyebrow": "Full access",
+  "price": 1000,
+  "learners": "268 learners",
+  "modules": [
+   {
+    "id": "market-foundations",
+    "title": "Market foundations",
+    "description": "Understand market structure, sessions, and the language of trading.",
+    "lessons": [
+     {
+      "id": "market-intro",
+      "title": "Welcome to the trading hub",
+      "type": "video",
+      "meta": "11:05",
+      "minutes": 15,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": []
+     },
+     {
+      "id": "market-terms",
+      "title": "Essential market terminology",
+      "type": "pdf",
+      "meta": "PDF · 8 pages",
+      "minutes": 20,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": []
+     }
+    ]
+   },
+   {
+    "id": "technical-analysis",
+    "title": "Technical analysis",
+    "description": "Read price action and build structured chart analysis.",
+    "lessons": [
+     {
+      "id": "candlesticks",
+      "title": "Candlestick foundations",
+      "type": "video",
+      "meta": "31:20",
+      "minutes": 35,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": []
+     },
+     {
+      "id": "chart-workbook",
+      "title": "Chart marking workbook",
+      "type": "download",
+      "meta": "Workbook · 3.4 MB",
+      "minutes": 25,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": []
+     },
+     {
+      "id": "friday-class",
+      "title": "Friday Class: Order Flow and Its Impact on the Stock Market",
+      "type": "document",
+      "meta": "PDF document · Preview only",
+      "minutes": 40,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": []
+     }
+    ]
+   },
+   {
+    "id": "risk",
+    "title": "Risk and trade management",
+    "description": "Protect capital with position sizing and consistent review.",
+    "lessons": [
+     {
+      "id": "risk-video",
+      "title": "Risk management rules",
+      "type": "video",
+      "meta": "24:52",
+      "minutes": 30,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": []
+     },
+     {
+      "id": "calculator",
+      "title": "Position size calculator",
+      "type": "download",
+      "meta": "Spreadsheet · 640 KB",
+      "minutes": 20,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": []
+     },
+     {
+      "id": "journal",
+      "title": "Weekly trading journal",
+      "type": "download",
+      "meta": "Template · 1.1 MB",
+      "minutes": 20,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": []
+     },
+     {
+      "id": "trading-final-exam",
+      "title": "Haitian Pro Traders Hub final exam",
+      "type": "document",
+      "meta": "Final exam",
+      "minutes": 0,
+      "kind": "final",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [],
+      "quiz": [
+       {
+        "question": "What must be defined before entering a disciplined trade?",
+        "answers": [
+         "Only the potential profit target",
+         "Position size, invalidation level, and maximum account risk",
+         "A prediction that the market cannot reverse"
+        ],
+        "correct": 1
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

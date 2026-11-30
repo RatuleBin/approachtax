@@ -1,0 +1,269 @@
+<?php
+/**
+ * Google reviews widget (Google Places API, New).
+ *
+ * Setup: Appearance > Customize > "Approach: contact & social" > Google API key.
+ * The Place ID is found automatically from the business name + map position below
+ * (or paste it into the "Google Place ID" field to skip the lookup).
+ * Google returns up to 5 reviews per place; they are cached for 12 hours.
+ */
+if ( ! defined( 'ABSPATH' ) ) { exit; }
+
+/** The business shown in the widget (from the Google Maps link). */
+function approach_google_place() {
+	return array(
+		'name' => 'Leena Professional Services',
+		'lat'  => 28.5327891,
+		'lng'  => -81.4577239,
+		'cid'  => '12416753123021832333', // from the Maps link; opens the listing even without a Place ID
+	);
+}
+
+function approach_google_api_key() {
+	$key = defined( 'APPROACH_GOOGLE_API_KEY' ) ? APPROACH_GOOGLE_API_KEY : get_theme_mod( 'approach_google_api_key', '' );
+	return trim( (string) $key );
+}
+
+/** Find (and remember) the Place ID. */
+function approach_google_place_id( $key ) {
+	$manual = trim( (string) get_theme_mod( 'approach_google_place_id', '' ) );
+	if ( $manual ) {
+		return $manual;
+	}
+	$saved = get_option( 'approach_google_place_id_found', '' );
+	if ( $saved ) {
+		return $saved;
+	}
+	$place = approach_google_place();
+	$res   = wp_remote_post( 'https://places.googleapis.com/v1/places:searchText', array(
+		'timeout' => 10,
+		'headers' => array(
+			'Content-Type'     => 'application/json',
+			'X-Goog-Api-Key'   => $key,
+			'X-Goog-FieldMask' => 'places.id,places.displayName',
+		),
+		'body'    => wp_json_encode( array(
+			'textQuery'    => $place['name'],
+			'locationBias' => array( 'circle' => array(
+				'center' => array( 'latitude' => $place['lat'], 'longitude' => $place['lng'] ),
+				'radius' => 300.0,
+			) ),
+			'maxResultCount' => 1,
+		) ),
+	) );
+	if ( is_wp_error( $res ) ) {
+		return new WP_Error( 'approach_google', $res->get_error_message() );
+	}
+	$body = json_decode( wp_remote_retrieve_body( $res ), true );
+	if ( ! empty( $body['error']['message'] ) ) {
+		return new WP_Error( 'approach_google', $body['error']['message'] );
+	}
+	if ( empty( $body['places'][0]['id'] ) ) {
+		return new WP_Error( 'approach_google', 'Business not found. Paste its Place ID in the Customizer.' );
+	}
+	update_option( 'approach_google_place_id_found', sanitize_text_field( $body['places'][0]['id'] ), false );
+	return $body['places'][0]['id'];
+}
+
+/** Default manual review (one per line: Name | When | Stars | Review text). Replace with real Google reviews. */
+function approach_google_manual_default() {
+	return 'Danielle R. | Approach Tax learner | 5 | The lessons made complicated tax concepts feel simple. For the first time, I felt ready—not just for an exam, but for real clients.';
+}
+
+/** Reviews typed into the Customizer (no API key needed). */
+function approach_google_manual_reviews() {
+	$raw     = (string) get_theme_mod( 'approach_google_manual_reviews', approach_google_manual_default() );
+	$reviews = array();
+	foreach ( preg_split( '/\r\n|\r|\n/', $raw ) as $line ) {
+		$parts = array_map( 'trim', explode( '|', $line, 4 ) );
+		if ( count( $parts ) < 4 || '' === $parts[0] || '' === $parts[3] ) {
+			continue;
+		}
+		$reviews[] = array(
+			'author' => $parts[0],
+			'photo'  => '',
+			'url'    => '',
+			'rating' => max( 1, min( 5, (int) $parts[2] ) ),
+			'when'   => $parts[1],
+			'text'   => $parts[3],
+		);
+	}
+	if ( ! $reviews ) {
+		return new WP_Error( 'approach_google', 'No reviews entered.' );
+	}
+	$rating = (float) str_replace( ',', '.', (string) get_theme_mod( 'approach_google_rating', '' ) );
+	$count  = (int) get_theme_mod( 'approach_google_count', 0 );
+	$id     = trim( (string) get_theme_mod( 'approach_google_place_id', '' ) );
+	return array(
+		'id'      => $id,
+		'rating'  => $rating,
+		'count'   => $count,
+		'maps'    => '',
+		'reviews' => $reviews,
+		'manual'  => true,
+	);
+}
+
+/**
+ * Rating + reviews, cached. Returns array( rating, count, reviews[], id ) or WP_Error.
+ */
+function approach_google_reviews() {
+	$key = approach_google_api_key();
+	if ( ! $key ) {
+		return approach_google_manual_reviews();
+	}
+	$cached = get_transient( 'approach_google_reviews' );
+	if ( is_array( $cached ) ) {
+		return $cached;
+	}
+	if ( get_transient( 'approach_google_reviews_fail' ) ) {
+		$last = get_option( 'approach_google_reviews_last', array() );
+		return $last ? $last : new WP_Error( 'approach_google', get_transient( 'approach_google_reviews_fail' ) );
+	}
+
+	$id = approach_google_place_id( $key );
+	if ( is_wp_error( $id ) ) {
+		set_transient( 'approach_google_reviews_fail', $id->get_error_message(), 15 * MINUTE_IN_SECONDS );
+		return $id;
+	}
+
+	$res = wp_remote_get( 'https://places.googleapis.com/v1/places/' . rawurlencode( $id ), array(
+		'timeout' => 10,
+		'headers' => array(
+			'X-Goog-Api-Key'   => $key,
+			'X-Goog-FieldMask' => 'rating,userRatingCount,reviews,googleMapsUri',
+		),
+	) );
+	$err = '';
+	if ( is_wp_error( $res ) ) {
+		$err = $res->get_error_message();
+	} else {
+		$body = json_decode( wp_remote_retrieve_body( $res ), true );
+		if ( ! is_array( $body ) ) {
+			$err = 'Unexpected response from Google.';
+		} elseif ( ! empty( $body['error']['message'] ) ) {
+			$err = $body['error']['message'];
+		}
+	}
+	if ( $err ) {
+		set_transient( 'approach_google_reviews_fail', $err, 15 * MINUTE_IN_SECONDS );
+		$last = get_option( 'approach_google_reviews_last', array() );
+		return $last ? $last : new WP_Error( 'approach_google', $err );
+	}
+
+	$reviews = array();
+	foreach ( isset( $body['reviews'] ) ? (array) $body['reviews'] : array() as $r ) {
+		$text = isset( $r['text']['text'] ) ? $r['text']['text'] : ( isset( $r['originalText']['text'] ) ? $r['originalText']['text'] : '' );
+		$reviews[] = array(
+			'author' => isset( $r['authorAttribution']['displayName'] ) ? $r['authorAttribution']['displayName'] : '',
+			'photo'  => isset( $r['authorAttribution']['photoUri'] ) ? $r['authorAttribution']['photoUri'] : '',
+			'url'    => isset( $r['authorAttribution']['uri'] ) ? $r['authorAttribution']['uri'] : '',
+			'rating' => isset( $r['rating'] ) ? (int) $r['rating'] : 5,
+			'when'   => isset( $r['relativePublishTimeDescription'] ) ? $r['relativePublishTimeDescription'] : '',
+			'text'   => $text,
+		);
+	}
+	$data = array(
+		'id'      => $id,
+		'rating'  => isset( $body['rating'] ) ? (float) $body['rating'] : 0,
+		'count'   => isset( $body['userRatingCount'] ) ? (int) $body['userRatingCount'] : count( $reviews ),
+		'maps'    => isset( $body['googleMapsUri'] ) ? $body['googleMapsUri'] : '',
+		'reviews' => $reviews,
+	);
+	set_transient( 'approach_google_reviews', $data, 12 * HOUR_IN_SECONDS );
+	update_option( 'approach_google_reviews_last', $data, false );
+	return $data;
+}
+
+/** Clear the cache when the key / Place ID is changed in the Customizer. */
+add_action( 'customize_save_after', function () {
+	delete_transient( 'approach_google_reviews' );
+	delete_transient( 'approach_google_reviews_fail' );
+	delete_option( 'approach_google_place_id_found' );
+} );
+
+function approach_google_stars( $rating ) {
+	$full = (int) round( $rating );
+	$out  = '<span class="grw-stars" role="img" aria-label="' . esc_attr( sprintf( '%s out of 5 stars', number_format_i18n( $rating, 1 ) ) ) . '">';
+	for ( $i = 1; $i <= 5; $i++ ) {
+		$out .= '<svg viewBox="0 0 24 24" class="' . ( $i <= $full ? 'on' : '' ) . '" aria-hidden="true"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8Z"/></svg>';
+	}
+	return $out . '</span>';
+}
+
+function approach_google_logo() {
+	return '<svg class="grw-g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.2 5.5-4.7 7.2l7.5 5.8c4.4-4.1 7-10.1 7-17.5z"/><path fill="#FBBC05" d="M10.5 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>';
+}
+
+/** Render the widget. Returns false if Google data is unavailable (caller shows the fallback). */
+function approach_google_reviews_render() {
+	$data  = approach_google_reviews();
+	$place = approach_google_place();
+
+	if ( is_wp_error( $data ) || empty( $data['reviews'] ) ) {
+		if ( approach_google_api_key() && current_user_can( 'manage_options' ) ) {
+			$msg = is_wp_error( $data ) ? $data->get_error_message() : 'Google returned no reviews yet.';
+			echo '<p class="grw-admin-note">Admin only: Google reviews widget is not showing (' . esc_html( $msg ) . ') Add the API key under Appearance &gt; Customize &gt; Approach: contact &amp; social.</p>';
+		}
+		return false;
+	}
+
+	$all_url   = ! empty( $data['id'] ) ? 'https://search.google.com/local/reviews?placeid=' . rawurlencode( $data['id'] ) : 'https://www.google.com/maps?cid=' . $place['cid'];
+	$write_url = ! empty( $data['id'] ) ? 'https://search.google.com/local/writereview?placeid=' . rawurlencode( $data['id'] ) : $all_url;
+	?>
+	<div class="grw" data-grw>
+		<div class="grw-head">
+			<div class="grw-summary">
+				<?php echo approach_google_logo(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+				<div>
+					<p class="grw-title"><?php echo esc_html( $place['name'] ); ?></p>
+					<?php if ( $data['rating'] > 0 ) : ?>
+					<p class="grw-meta">
+						<strong><?php echo esc_html( number_format_i18n( $data['rating'], 1 ) ); ?></strong>
+						<?php echo approach_google_stars( $data['rating'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+						<?php if ( $data['count'] > 0 ) : ?><span><?php echo esc_html( sprintf( _n( '%s Google review', '%s Google reviews', $data['count'], 'approach-tax' ), number_format_i18n( $data['count'] ) ) ); ?></span><?php endif; ?>
+					</p>
+					<?php else : ?>
+					<p class="grw-meta"><span>Reviews on Google</span></p>
+					<?php endif; ?>
+				</div>
+			</div>
+			<div class="grw-actions">
+				<a href="<?php echo esc_url( $all_url ); ?>" target="_blank" rel="noopener" class="grw-btn grw-btn--light">See all reviews</a>
+				<a href="<?php echo esc_url( $write_url ); ?>" target="_blank" rel="noopener" class="grw-btn grw-btn--dark">Write a review</a>
+			</div>
+		</div>
+
+		<div class="grw-track" data-grw-track tabindex="0" aria-label="<?php esc_attr_e( 'Google reviews', 'approach-tax' ); ?>">
+			<?php foreach ( $data['reviews'] as $r ) : ?>
+				<article class="grw-card">
+					<header>
+						<?php if ( $r['photo'] ) : ?>
+							<img src="<?php echo esc_url( $r['photo'] ); ?>" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer">
+						<?php else : ?>
+							<span class="grw-initial"><?php echo esc_html( function_exists( 'mb_substr' ) ? mb_strtoupper( mb_substr( $r['author'], 0, 1 ) ) : strtoupper( substr( $r['author'], 0, 1 ) ) ); ?></span>
+						<?php endif; ?>
+						<div>
+							<?php if ( $r['url'] ) : ?>
+								<a href="<?php echo esc_url( $r['url'] ); ?>" target="_blank" rel="noopener" class="grw-author"><?php echo esc_html( $r['author'] ); ?></a>
+							<?php else : ?>
+								<span class="grw-author"><?php echo esc_html( $r['author'] ); ?></span>
+							<?php endif; ?>
+							<span class="grw-when"><?php echo esc_html( $r['when'] ); ?></span>
+						</div>
+						<?php echo approach_google_logo(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+					</header>
+					<?php echo approach_google_stars( $r['rating'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+					<?php if ( $r['text'] ) : ?><p class="grw-text"><?php echo esc_html( $r['text'] ); ?></p><?php endif; ?>
+				</article>
+			<?php endforeach; ?>
+		</div>
+
+		<div class="grw-nav">
+			<button type="button" data-grw-prev aria-label="<?php esc_attr_e( 'Previous reviews', 'approach-tax' ); ?>"><?php approach_icon( 'arrow', 'size-4' ); ?></button>
+			<button type="button" data-grw-next aria-label="<?php esc_attr_e( 'Next reviews', 'approach-tax' ); ?>"><?php approach_icon( 'arrow', 'size-4' ); ?></button>
+		</div>
+	</div>
+	<?php
+	return true;
+}

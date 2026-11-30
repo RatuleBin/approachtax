@@ -1,0 +1,162 @@
+/* Approach Tax: branded WordPress login screen */
+body.login {
+  background: radial-gradient(760px 460px at 88% -8%, rgba(223, 255, 117, 0.2), transparent 62%), #050d36 !important;
+  color: #fff;
+  font-family: "Manrope", system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+body.login #login {
+  width: min(440px, 92vw) !important;
+  padding: 6vh 0 32px !important;
+  margin: 0 auto !important;
+}
+
+/* Logo */
+body.login #login h1 { margin: 0 0 6px; }
+body.login #login h1 a {
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  width: 150px !important;
+  height: 96px !important;
+  margin: 0 auto 8px !important;
+}
+
+/* Heading above the card */
+.ap-login-intro { text-align: center; margin: 0 0 22px; padding: 0 4px; }
+.ap-login-intro h2 { margin: 0; font-size: 2rem; font-weight: 800; letter-spacing: -0.045em; line-height: 1.1; color: #fff; }
+.ap-login-intro p { margin: 10px 0 0; font-size: 0.95rem; color: rgba(255, 255, 255, 0.7); }
+
+/* The card */
+body.login #login form {
+  margin: 0 !important;
+  padding: 32px 30px 30px !important;
+  background: #fff !important;
+  border: 0 !important;
+  border-radius: 28px !important;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35) !important;
+  color: #050d36;
+}
+body.login #login form label {
+  display: block;
+  margin: 0 0 7px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #53686a;
+}
+body.login #login form .forgetmenot label { display: inline; text-transform: none; letter-spacing: 0; font-size: 0.875rem; font-weight: 600; color: #3d5250; }
+
+/* Fields */
+body.login #login form input[type="text"],
+body.login #login form input[type="password"],
+body.login #login form input[type="email"] {
+  width: 100%;
+  min-height: 52px;
+  margin: 0 0 20px !important;
+  padding: 12px 16px !important;
+  font-family: inherit;
+  font-size: 1rem !important;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #050d36;
+  background: #fff;
+  border: 1px solid rgba(5, 13, 54, 0.18) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  transition: border-color 0.16s, box-shadow 0.16s;
+}
+body.login #login form input[type="text"]:focus,
+body.login #login form input[type="password"]:focus,
+body.login #login form input[type="email"]:focus {
+  border-color: #ff6652 !important;
+  box-shadow: 0 0 0 3px rgba(255, 102, 82, 0.25) !important;
+  outline: 0;
+}
+body.login #login form .user-pass-wrap .wp-pwd input { padding-right: 52px !important; }
+body.login #login form .wp-pwd .button.wp-hide-pw {
+  top: 0; right: 4px; height: 52px; width: 44px;
+  color: #53686a; background: transparent !important; border: 0 !important; box-shadow: none !important;
+}
+body.login #login form .wp-pwd .button.wp-hide-pw:hover { color: #050d36; }
+body.login #login form .wp-pwd .button.wp-hide-pw:focus { box-shadow: 0 0 0 2px #ff6652 !important; }
+
+/* Remember me + button */
+body.login #login form .forgetmenot { float: none !important; margin: 0 0 20px !important; }
+body.login #login form input[type="checkbox"] { border-radius: 6px; border-color: rgba(5, 13, 54, 0.35); }
+body.login #login form input[type="checkbox"]:checked { background: #050d36; border-color: #050d36; }
+body.login #login form input[type="checkbox"]:checked::before { filter: brightness(0) invert(1); }
+body.login #login form p.submit { float: none !important; margin: 0 !important; }
+body.login #login form #wp-submit,
+body.login #login form .button.button-primary {
+  float: none !important;
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  padding: 0 20px !important;
+  font-family: inherit;
+  font-size: 0.95rem !important;
+  font-weight: 800 !important;
+  line-height: 54px;
+  color: #050d36 !important;
+  background: #ff6652 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  transition: background 0.18s, color 0.18s, transform 0.18s;
+}
+body.login #login form #wp-submit:hover,
+body.login #login form .button.button-primary:hover { background: #050d36 !important; color: #fff !important; transform: translateY(-1px); }
+body.login #login form #wp-submit:focus { box-shadow: 0 0 0 3px rgba(255, 102, 82, 0.4) !important; outline: 0; }
+
+/* Messages */
+body.login #login .message,
+body.login #login .success,
+body.login #login #login_error,
+body.login #login .notice {
+  margin: 0 0 18px !important;
+  padding: 14px 18px !important;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #050d36;
+  background: #fff;
+  border: 0 !important;
+  border-left: 5px solid #ff6652 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18) !important;
+}
+body.login #login .success { border-left-color: #1b473e !important; }
+body.login #login #login_error { border-left-color: #d63638 !important; color: #8a2424; }
+body.login #login .message a, body.login #login #login_error a { color: inherit; text-decoration: underline; }
+
+/* Links under the card */
+body.login #login #nav,
+body.login #login #backtoblog,
+body.login #login .privacy-policy-page-link { margin: 18px 0 0 !important; padding: 0 !important; text-align: center; }
+body.login #login #nav a,
+body.login #login #backtoblog a,
+body.login #login .privacy-policy-page-link a { color: rgba(255, 255, 255, 0.75) !important; font-size: 0.875rem; font-weight: 600; text-decoration: none; }
+body.login #login #nav a:hover,
+body.login #login #backtoblog a:hover,
+body.login #login .privacy-policy-page-link a:hover { color: #ff6652 !important; }
+.ap-login-help { margin: 22px 0 0; text-align: center; font-size: 0.8rem; color: rgba(255, 255, 255, 0.55); }
+.ap-login-help a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.ap-login-help a:hover { color: #ff6652; }
+
+/* Password strength meter (set-new-password screen) */
+body.login #login #pass-strength-result { border-radius: 12px; border-color: rgba(5, 13, 54, 0.15); margin: 0 0 16px; }
+body.login #login .pw-weak, body.login #login .pw-checkbox { font-size: 0.8125rem; color: #3d5250; }
+body.login #login .indicator-hint { color: #617572; }
+body.login #login .button.wp-generate-pw { margin-bottom: 18px; border-radius: 999px; }
+
+@media (max-width: 480px) {
+  .ap-login-intro h2 { font-size: 1.65rem; }
+  body.login #login form { padding: 26px 22px 24px !important; border-radius: 24px !important; }
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Slides</title>
+<link rel="stylesheet" href="viewer.css?v=1.5.2">
+</head>
+<body>
+<div class="bar">
+	<button type="button" id="prev" class="pill" disabled>Previous</button>
+	<span id="count" aria-live="polite">Loading…</span>
+	<span class="end">
+		<button type="button" id="fs" class="pill" hidden aria-label="Full screen">Full screen</button>
+		<button type="button" id="next" class="pill" disabled>Next</button>
+	</span>
+</div>
+<div id="area">
+	<div id="holder"><div id="stage"></div></div>
+	<p id="msg" role="alert" hidden></p>
+</div>
+<script src="vendor/pptx-preview.umd.js?v=1.5.2"></script>
+<script src="viewer.js?v=1.5.2"></script>
+</body>
+</html>

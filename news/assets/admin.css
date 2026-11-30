@@ -1,0 +1,63 @@
+/* Approach Tax News: admin screens */
+.tn-field-label{font-size:13px;font-weight:700;color:#0a1640;margin:6px 0 8px}
+.tn-field-label span{font-weight:400;color:#667}
+.tn-cats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+.tn-cat{position:relative;display:block;background:#fff;border:1.5px solid #dcdde3;border-radius:14px;padding:14px 16px;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.tn-cat input{position:absolute;opacity:0;pointer-events:none}
+.tn-cat strong{display:block;font-size:14px;color:#0a1640}
+.tn-cat span{display:block;font-size:12px;color:#667;margin-top:3px}
+.tn-cat.is-on{border-color:#0a1640;box-shadow:0 0 0 2px #0a1640 inset;background:#f6f7f2}
+.tn-cat:hover{border-color:#0a1640}
+.tn-summary{width:100%;padding:10px 12px;font-size:14px;border-radius:10px;border:1px solid #dcdde3}
+#titlediv #title{font-size:20px;font-weight:700;padding:10px 12px;border-radius:10px}
+.tn-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #eee;cursor:pointer;font-size:13px}
+.tn-toggle input{position:absolute;opacity:0}
+.tn-toggle i{flex:none;width:38px;height:22px;border-radius:99px;background:#c9c9c2;position:relative;transition:background .15s}
+.tn-toggle i:after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.tn-toggle input:checked+i{background:#1f4d3a}
+.tn-toggle input:checked+i:after{transform:translateX(16px)}
+.tn-toggle input:focus-visible+i{outline:2px solid #0a1640;outline-offset:2px}
+.tn-source label{display:block;font-weight:600;margin:12px 0 4px}
+.tn-source input[type=text],.tn-source input[type=url]{width:100%}
+.tn-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tn-badge{display:inline-block;padding:3px 9px;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.tn-badge--irs{background:#0a1640}.tn-badge--approachtax{background:#FF6648}.tn-badge--external{background:#1f4d3a}
+.tn-pill{display:inline-block;padding:1px 7px;border-radius:99px;background:#FF6648;color:#fff;font-size:10px;font-weight:800;margin-left:6px}
+.tn-feature{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;background:#e2f27a;color:#0a1640;font-size:10px;font-weight:800}
+.tn-card{background:#fff;border:1px solid #dcdde3;border-radius:14px;padding:18px 20px;margin:0 0 14px;max-width:880px}
+.tn-card h3{margin:0 0 6px;font-size:16px;color:#0a1640}
+.tn-card .meta{color:#667;font-size:12px;margin-bottom:8px}
+.tn-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tn-two{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start;max-width:1200px}
+.tn-table{width:100%;border-collapse:collapse;max-width:700px}
+.tn-table td{padding:4px 8px 4px 0}
+@media (max-width:900px){.tn-cats,.tn-grid3,.tn-two{grid-template-columns:1fr}}
+
+/* Look and feel from the design */
+.post-type-tax_news #wpcontent,.tax_news_page_approach-news-irs-feed #wpcontent,.tax_news_page_approach-news-dates #wpcontent,.tax_news_page_approach-news-newsletter #wpcontent{background:#f6f7f2}
+.post-type-tax_news .postbox,.tax_news_page_approach-news-irs-feed .postbox{border-radius:16px;border-color:#e4e5ea}
+.post-type-tax_news .postbox-header{border-radius:16px 16px 0 0}
+.post-type-tax_news .wrap h1.wp-heading-inline,.tax_news_page_approach-news-irs-feed .wrap>h1,.tax_news_page_approach-news-dates .wrap>h1,.tax_news_page_approach-news-newsletter .wrap>h1{font-size:30px;font-weight:800;letter-spacing:-.03em;color:#0a1640}
+.post-type-tax_news .page-title-action{background:#FF6652;border-color:#FF6652;color:#0a1640;border-radius:99px;font-weight:700;padding:6px 16px}
+.post-type-tax_news .page-title-action:hover{background:#0a1640;color:#fff}
+.post-type-tax_news #publish{background:#FF6652;border-color:#FF6652;color:#0a1640;border-radius:99px;font-weight:800;padding:2px 20px}
+.post-type-tax_news #publish:hover{background:#0a1640;border-color:#0a1640;color:#fff}
+.post-type-tax_news #save-post,.post-type-tax_news #post-preview{border-radius:99px;border-color:#0a1640;color:#0a1640;font-weight:700;background:transparent}
+.post-type-tax_news .subsubsub{display:flex;flex-wrap:wrap;gap:8px;float:none;margin:14px 0}
+.post-type-tax_news .subsubsub li{margin:0;font-size:0}
+.post-type-tax_news .subsubsub li a{display:inline-block;font-size:13px;font-weight:700;padding:7px 14px;border-radius:99px;background:#fff;border:1px solid #dcdde3;color:#0a1640;text-decoration:none}
+.post-type-tax_news .subsubsub li a.current{background:#0a1640;border-color:#0a1640;color:#fff}
+.post-type-tax_news .subsubsub li a .count{color:inherit;font-weight:600;opacity:.8}
+.post-type-tax_news .wp-list-table{border-radius:16px;overflow:hidden;border-color:#e4e5ea}
+.post-type-tax_news .wp-list-table thead th,.post-type-tax_news .wp-list-table tfoot th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#667}
+.post-type-tax_news .wp-list-table .row-title{font-weight:700;color:#0a1640}
+.post-type-tax_news .column-tn_cat{width:120px}.post-type-tax_news .column-tn_views,.post-type-tax_news .column-tn_home{width:90px}
+.tn-actions .button{border-radius:99px;font-weight:700}
+.tn-actions .button-primary{background:#1b473e;border-color:#1b473e}
+.tn-actions .button-primary:hover{background:#0a1640;border-color:#0a1640}
+.tn-card{box-shadow:0 1px 0 rgba(10,22,64,.03)}
+.tn-card form .button-primary,.tn-card .button-primary{border-radius:99px}
+
+.tn-card form .button-primary,.tn-card form .button-primary:focus{background:#0a1640;border-color:#0a1640;color:#fff}
+.tn-actions .button:not(.button-primary){color:#0a1640;border-color:#0a1640;background:#fff}
+.tn-actions .button-link{color:#667;text-decoration:none;font-weight:600}
