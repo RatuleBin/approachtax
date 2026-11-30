@@ -245,16 +245,70 @@ add_action( 'customize_save_after', function () {
 	delete_option( 'approach_google_place_id_found' );
 } );
 
+/**
+ * Five stars for a rating out of 5, with a real half star when the average falls between two whole
+ * numbers.
+ *
+ * Before this, the code rounded the average: 4.4 showed four stars and 4.5 showed five, so a 4.7
+ * average looked identical to a perfect 5.0 and a 4.2 looked like a 4.0. The star row now carries a
+ * half star instead of losing (or inventing) a whole one. A rating within 0.05 of a whole number is
+ * still drawn as that whole number, so a true 5.0 is five solid stars and not five "almost" ones.
+ */
 function approach_google_stars( $rating ) {
-	// Clamp before casting: an out-of-range Customizer value (or a malformed API response) used to be
-	// able to produce more than five <svg> elements or a negative loop bound. round() itself is kept
-	// because it is right for the half-star case: 4.4 rounds to 4 and 4.5 rounds to 5.
-	$full = max( 0, min( 5, (int) round( $rating ) ) );
-	$out  = '<span class="grw-stars" role="img" aria-label="' . esc_attr( sprintf( '%s out of 5 stars', number_format_i18n( $rating, 1 ) ) ) . '">';
+	$rating = max( 0, min( 5, (float) $rating ) );
+	$full   = (int) floor( $rating + 0.05 );
+	$half   = ( $rating - $full ) >= 0.3 && $full < 5;
+
+	$out = '<span class="grw-stars" role="img" aria-label="' . esc_attr( sprintf(
+		/* translators: %s: numeric rating out of 5. */
+		__( '%s out of 5 stars', 'approach-tax' ),
+		number_format_i18n( $rating, 1 )
+	) ) . '">';
 	for ( $i = 1; $i <= 5; $i++ ) {
-		$out .= '<svg viewBox="0 0 24 24" class="' . ( $i <= $full ? 'on' : '' ) . '" aria-hidden="true"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8Z"/></svg>';
+		$state = $i <= $full ? 'on' : ( ( $half && $i === $full + 1 ) ? 'half' : '' );
+		$star  = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8Z"/></svg>';
+		if ( 'half' === $state ) {
+			// Base outline plus a 50%-wide clipped overlay, so the fill edge lands mid-star.
+			$out .= '<span class="grw-star grw-star--half">' . $star . '<span class="grw-star-fill">' . $star . '</span></span>';
+		} else {
+			$out .= '<span class="grw-star' . ( 'on' === $state ? ' on' : '' ) . '">' . $star . '</span>';
+		}
 	}
 	return $out . '</span>';
+}
+
+/**
+ * Count the reviews per star level, highest first: array( 5 => n, 4 => n, ... 1 => n ).
+ *
+ * Used for the little bar chart beside the average. Only the reviews that are actually displayed are
+ * counted: with a Places key Google returns at most five reviews, so the bars describe those five and
+ * not the full listing total. Inventing the missing ones would be making up data.
+ */
+function approach_google_rating_breakdown( $reviews ) {
+	$counts = array( 5 => 0, 4 => 0, 3 => 0, 2 => 0, 1 => 0 );
+	foreach ( (array) $reviews as $r ) {
+		$n = max( 1, min( 5, (int) ( isset( $r['rating'] ) ? $r['rating'] : 5 ) ) );
+		$counts[ $n ]++;
+	}
+	return $counts;
+}
+
+/**
+ * The rating implied by the reviews on screen, to one decimal.
+ *
+ * When there is no API key the widget shows hand-entered reviews, and the headline rating used to
+ * come from a separate "Google rating shown" box that could say anything the operator typed. Scoring
+ * the visible reviews means the number above the cards always matches the cards, and it updates on
+ * its own as reviews are added or removed. Returns 0.0 when there are no reviews.
+ */
+function approach_google_auto_score( $reviews ) {
+	$sum = 0;
+	$n   = 0;
+	foreach ( (array) $reviews as $r ) {
+		$sum += max( 1, min( 5, (int) ( isset( $r['rating'] ) ? $r['rating'] : 5 ) ) );
+		$n++;
+	}
+	return $n ? round( $sum / $n, 1 ) : 0.0;
 }
 
 function approach_google_logo() {
@@ -281,30 +335,72 @@ function approach_google_reviews_render() {
 	$write_ref = ! empty( $data['id'] ) ? $data['id'] : $place['ftid'];
 	$write_url = $write_ref ? 'https://search.google.com/local/writereview?placeid=' . rawurlencode( $write_ref ) : $all_url;
 	?>
+	<?php
+	$breakdown = approach_google_rating_breakdown( $data['reviews'] );
+	$shown     = count( $data['reviews'] );
+	// When there is no API key the rating is scored from the reviews on screen, so it always agrees
+	// with the cards below and nobody has to keep a separate "rating shown" box up to date.
+	$auto      = ! empty( $data['manual'] );
+	$score     = $auto ? approach_google_auto_score( $data['reviews'] ) : $data['rating'];
+	$top       = 0;
+	foreach ( $breakdown as $n ) {
+		$top = max( $top, $n );
+	}
+	?>
 	<div class="grw" data-grw>
 		<div class="grw-head">
 			<div class="grw-summary">
 				<?php echo approach_google_logo(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-				<div>
+				<div class="grw-summary-text">
 					<p class="grw-title"><?php echo esc_html( $place['name'] ); ?></p>
-					<?php if ( $data['rating'] > 0 ) : ?>
-					<p class="grw-meta">
-						<strong><?php echo esc_html( number_format_i18n( $data['rating'], 1 ) ); ?></strong>
-						<?php echo approach_google_stars( $data['rating'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+					<?php if ( $score > 0 ) : ?>
+					<div class="grw-meta">
+						<strong class="grw-score"><?php echo esc_html( number_format_i18n( $score, 1 ) ); ?></strong>
+						<?php echo approach_google_stars( $score ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 						<?php if ( $data['count'] > 0 ) : ?><span><?php echo esc_html( sprintf( _n( '%s Google review', '%s Google reviews', (int) $data['count'], 'approach-tax' ), number_format_i18n( $data['count'] ) ) ); ?></span><?php endif; ?>
-					</p>
+					</div>
 					<?php else : ?>
-					<p class="grw-meta"><span>Reviews on Google</span></p>
+					<div class="grw-meta"><span><?php esc_html_e( 'Reviews on Google', 'approach-tax' ); ?></span></div>
 					<?php endif; ?>
 				</div>
 			</div>
+
+			<?php if ( $score > 0 && $shown > 1 ) : ?>
+			<?php // Distribution of the reviews on screen: the bars are a quick read of how the score was reached. ?>
+			<div class="grw-bars" aria-hidden="true">
+				<?php foreach ( $breakdown as $star => $n ) : ?>
+					<span class="grw-bar-row">
+						<span class="grw-bar-star"><?php echo esc_html( $star ); ?><svg viewBox="0 0 24 24"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8Z"/></svg></span>
+						<span class="grw-bar"><span style="width:<?php echo esc_attr( $top ? round( $n / $top * 100 ) : 0 ); ?>%"></span></span>
+					</span>
+				<?php endforeach; ?>
+			</div>
+			<?php endif; ?>
+
 			<div class="grw-actions">
-				<a href="<?php echo esc_url( $all_url ); ?>" target="_blank" rel="noopener" class="grw-btn grw-btn--light">See all reviews</a>
-				<a href="<?php echo esc_url( $write_url ); ?>" target="_blank" rel="noopener" class="grw-btn grw-btn--dark">Write a review</a>
+				<a href="<?php echo esc_url( $all_url ); ?>" target="_blank" rel="noopener" class="grw-btn grw-btn--light">
+					<?php esc_html_e( 'See all reviews', 'approach-tax' ); ?>
+				</a>
+				<a href="<?php echo esc_url( $write_url ); ?>" target="_blank" rel="noopener" class="grw-btn grw-btn--dark">
+					<?php esc_html_e( 'Write a review', 'approach-tax' ); ?>
+				</a>
 			</div>
 		</div>
 
-		<div class="grw-track" data-grw-track tabindex="0" aria-label="<?php esc_attr_e( 'Google reviews', 'approach-tax' ); ?>">
+		<?php if ( $auto && $top ) : ?>
+			<?php // Say out loud that the number is computed from what is displayed, so nobody mistakes it for a live Google total. ?>
+			<p class="grw-note">
+				<?php
+				printf(
+					/* translators: %s: number of reviews shown on the page. */
+					esc_html( _n( 'Scored automatically from the %s review on this page.', 'Scored automatically from the %s reviews on this page.', $shown, 'approach-tax' ) ),
+					esc_html( number_format_i18n( $shown ) )
+				);
+				?>
+			</p>
+		<?php endif; ?>
+
+		<div class="grw-track" data-grw-track tabindex="0" role="group" aria-label="<?php esc_attr_e( 'Google reviews', 'approach-tax' ); ?>">
 			<?php foreach ( $data['reviews'] as $r ) : ?>
 				<article class="grw-card">
 					<header>
@@ -332,6 +428,8 @@ function approach_google_reviews_render() {
 		<?php // Hidden until the script confirms the track actually overflows; otherwise these arrows, which do nothing, are shown to every visitor. ?>
 		<div class="grw-nav" hidden>
 			<button type="button" data-grw-prev aria-label="<?php esc_attr_e( 'Previous reviews', 'approach-tax' ); ?>"><?php approach_icon( 'arrow', 'size-4' ); ?></button>
+			<?php // Page dots: filled from each card's position by the script, so they work for 3 cards or 30. ?>
+			<span class="grw-dots" data-grw-dots role="tablist" aria-label="<?php esc_attr_e( 'Review pages', 'approach-tax' ); ?>"></span>
 			<button type="button" data-grw-next aria-label="<?php esc_attr_e( 'Next reviews', 'approach-tax' ); ?>"><?php approach_icon( 'arrow', 'size-4' ); ?></button>
 		</div>
 	</div>

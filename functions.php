@@ -198,16 +198,22 @@ function approach_customize_register( $wp_customize ) {
 		'section'     => 'approach_links',
 		'type'        => 'textarea',
 	) );
-	$wp_customize->add_setting( 'approach_google_rating', array( 'default' => '5.0', 'sanitize_callback' => 'sanitize_text_field' ) );
-	$wp_customize->add_control( 'approach_google_rating', array( 'label' => __( 'Google rating shown (e.g. 4.9, optional)', 'approach-tax' ), 'section' => 'approach_links', 'type' => 'text' ) );
-	$wp_customize->add_setting( 'approach_google_count', array( 'default' => '89', 'sanitize_callback' => 'absint' ) );
-	$wp_customize->add_control( 'approach_google_count', array( 'label' => __( 'Number of Google reviews (optional)', 'approach-tax' ), 'section' => 'approach_links', 'type' => 'number' ) );
 	$wp_customize->add_setting( 'approach_google_manual_reviews', array( 'default' => approach_google_manual_default(), 'sanitize_callback' => 'sanitize_textarea_field' ) );
 	$wp_customize->add_control( 'approach_google_manual_reviews', array(
 		'label'       => __( 'Google reviews (one per line)', 'approach-tax' ),
-		'description' => __( 'Format: Name | When | Stars | Review text. Example: Maria L. | 2 weeks ago | 5 | Great class! Only paste real reviews from your Google listing. Not needed if an API key is set.', 'approach-tax' ),
+		'description' => __( 'Format: Name | When | Stars | Review text — example: Maria L. | 2 weeks ago | 5 | Great class! Only paste real reviews from your Google listing. The star rating shown on the homepage is worked out automatically from these star values, and updates by itself when you add or remove a line.', 'approach-tax' ),
 		'section'     => 'approach_links',
 		'type'        => 'textarea',
+	) );
+	// Kept only so an old saved value does not break anything; it is no longer displayed. The rating
+	// is scored from the reviews themselves (see approach_google_auto_score()).
+	$wp_customize->add_setting( 'approach_google_rating', array( 'default' => '5.0', 'sanitize_callback' => 'sanitize_text_field' ) );
+	$wp_customize->add_setting( 'approach_google_count', array( 'default' => '89', 'sanitize_callback' => 'absint' ) );
+	$wp_customize->add_control( 'approach_google_count', array(
+		'label'       => __( 'Number of Google reviews', 'approach-tax' ),
+		'description' => __( 'The total on your Google listing (89 for APPROACH TAX LLC). This is the only number you need to update by hand — the stars are calculated from the reviews above.', 'approach-tax' ),
+		'section'     => 'approach_links',
+		'type'        => 'number',
 	) );
 
 	foreach ( $fields as $id => $field ) {
