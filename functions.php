@@ -188,16 +188,6 @@ function approach_customize_register( $wp_customize ) {
 		'approach_google_api_key'  => array( __( 'Google API key (optional: loads reviews automatically)', 'approach-tax' ), '', 'sanitize_text_field' ),
 		'approach_google_place_id' => array( __( 'Google Place ID (optional, found automatically)', 'approach-tax' ), '', 'sanitize_text_field' ),
 	);
-	$wp_customize->add_setting( 'approach_google_embed', array(
-		'default'           => '',
-		'sanitize_callback' => function ( $v ) { return current_user_can( 'unfiltered_html' ) ? (string) $v : wp_kses_post( $v ); },
-	) );
-	$wp_customize->add_control( 'approach_google_embed', array(
-		'label'       => __( 'Google reviews embed code (automatic)', 'approach-tax' ),
-		'description' => __( 'Paste the code from a review-widget service (Elfsight, Trustindex, EmbedSocial, Featurable...) connected to your Google listing. It updates by itself and needs no API key here. Overrides the options below.', 'approach-tax' ),
-		'section'     => 'approach_links',
-		'type'        => 'textarea',
-	) );
 	$wp_customize->add_setting( 'approach_google_manual_reviews', array( 'default' => approach_google_manual_default(), 'sanitize_callback' => 'sanitize_textarea_field' ) );
 	$wp_customize->add_control( 'approach_google_manual_reviews', array(
 		'label'       => __( 'Google reviews (one per line)', 'approach-tax' ),

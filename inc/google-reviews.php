@@ -168,6 +168,40 @@ function approach_google_manual_reviews() {
 }
 
 /**
+ * Is a Trustindex review widget actually showing reviews?
+ *
+ * The trap this exists for: activating the Trustindex plugin makes `shortcode_exists('trustindex')`
+ * true immediately, but until a widget is created and connected to a Google listing the shortcode
+ * renders an empty container. A section that only checks `shortcode_exists()` then shows a blank band
+ * on the homepage and hides the perfectly good widget underneath. So the shortcode's output is
+ * inspected for something that looks like a review before it is trusted.
+ */
+function approach_google_trustindex_html() {
+	if ( ! shortcode_exists( 'trustindex' ) ) {
+		return '';
+	}
+	$html = do_shortcode( '[trustindex no-registration=google]' );
+	if ( ! is_string( $html ) || '' === trim( $html ) ) {
+		return '';
+	}
+	/*
+	 * A configured widget renders review markup inside its container: review items, stars, or a link
+	 * to its own stylesheet. An unconfigured one renders a bare container and nothing else.
+	 *
+	 * Deliberately NOT requiring the word "trustindex" here: a widget's review markup
+	 * ("ti-widget" + "ti-review-item") often contains no such word at all, and requiring it made the
+	 * check reject real widgets and fall back when it should not.
+	 */
+	$markers = array( 'ti-review', 'ti-stars', 'css.trustindex', 'ti-widget-rating', 'ti-review-item' );
+	foreach ( $markers as $marker ) {
+		if ( false !== stripos( $html, $marker ) ) {
+			return $html;
+		}
+	}
+	return '';
+}
+
+/**
  * Rating + reviews, cached. Returns array( rating, count, reviews[], id ) or WP_Error.
  */
 function approach_google_reviews() {
@@ -197,7 +231,8 @@ function approach_google_reviews() {
 			'X-Goog-FieldMask' => 'rating,userRatingCount,reviews,googleMapsUri',
 		),
 	) );
-	$err = '';
+	$err  = '';
+	$body = array();
 	if ( is_wp_error( $res ) ) {
 		$err = $res->get_error_message();
 	} else {
@@ -235,14 +270,36 @@ function approach_google_reviews() {
 	);
 	set_transient( 'approach_google_reviews', $data, 12 * HOUR_IN_SECONDS );
 	update_option( 'approach_google_reviews_last', $data, false );
+	update_option( 'approach_google_cache_sig', approach_google_cache_signature(), false );
 	return $data;
 }
 
-/** Clear the cache when the key / Place ID is changed in the Customizer. */
+/**
+ * A fingerprint of the values that decide what the widget shows.
+ *
+ * Stored next to the cached reviews so a Customizer save can tell whether anything review-related
+ * actually changed. The previous version cleared the 12-hour cache on every single Customizer save,
+ * so editing an unrelated setting forced a needless Google API round-trip.
+ */
+function approach_google_cache_signature() {
+	$parts = array(
+		approach_google_api_key(),
+		(string) get_theme_mod( 'approach_google_place_id', '' ),
+		(string) get_theme_mod( 'approach_google_manual_reviews', '' ),
+		(string) get_theme_mod( 'approach_google_count', '' ),
+	);
+	return md5( implode( '|', $parts ) );
+}
+
+/** Clear the cache, but only when one of those values really changed. */
 add_action( 'customize_save_after', function () {
+	if ( approach_google_cache_signature() === get_option( 'approach_google_cache_sig', '' ) ) {
+		return; // nothing review-related changed: keep the cached reviews
+	}
 	delete_transient( 'approach_google_reviews' );
 	delete_transient( 'approach_google_reviews_fail' );
 	delete_option( 'approach_google_place_id_found' );
+	update_option( 'approach_google_cache_sig', approach_google_cache_signature(), false );
 } );
 
 /**

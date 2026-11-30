@@ -135,7 +135,6 @@ button.prog__btn{border:0;cursor:pointer;font-family:inherit}
 @media (prefers-reduced-motion:reduce){.prog--in{animation:none}}
 
 .ap-wrap{max-width:1240px}
-@media (min-width:768px){.grw-embed{padding:2rem}}
 
 /* Hero headline: size to the text column so "Build confidence." always stays on one line */
 .hero-copy{container-type:inline-size}
