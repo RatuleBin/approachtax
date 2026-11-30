@@ -196,46 +196,57 @@ $avatars = array(
 	<section class="bg-[#FF6652] py-20 md:py-24">
 		<div class="ap-wrap mx-auto px-5 md:px-8">
 			<?php
-			$grw_embed = trim( (string) get_theme_mod( 'approach_google_embed', '' ) );
-			if ( shortcode_exists( 'trustindex' ) ) :
-				// "Widgets for Google Reviews" plugin (Trustindex): reviews load automatically from Google.
+			/*
+			 * Review source, in order of preference:
+			 *
+			 * 1. The Trustindex "Widgets for Google Reviews" plugin, once a widget is actually set up. It
+			 *    stays in sync with the Google listing by itself and needs no API key.
+			 * 2. This theme's own widget (inc/google-reviews.php): the real reviews entered in the
+			 *    Customizer, which scores itself.
+			 *
+			 * The check is on the shortcode's OUTPUT, not on shortcode_exists(): activating the plugin
+			 * makes the shortcode exist immediately, but until a widget is connected it renders an empty
+			 * container. Testing only for the plugin left a blank band on the homepage and hid the working
+			 * widget underneath.
+			 *
+			 * A third option (a "paste embed code" box) used to sit between them. It checked the box
+			 * before checking the code, so an empty or malformed paste produced a completely blank
+			 * section. It has been removed: two clear sources beat three, one of which could fail silently.
+			 */
+			$grw_trustindex = approach_google_trustindex_html();
+			if ( $grw_trustindex ) :
 				?>
-				<div class="grw-trustindex"><?php echo do_shortcode( '[trustindex no-registration=google]' ); ?></div>
+				<div class="grw-trustindex"><?php echo $grw_trustindex; // phpcs:ignore WordPress.Security.EscapeOutput -- output of a registered shortcode. ?></div>
 				<?php
-				$grw_html = '';
-				$grw_ok   = true;
-			elseif ( $grw_embed ) :
-				?>
-				<div class="grw-embed rounded-[2rem] bg-white p-5"><?php echo $grw_embed; // phpcs:ignore WordPress.Security.EscapeOutput -- trusted embed code pasted by an administrator in the Customizer. ?></div>
-				<?php
-				$grw_html = '';
-				$grw_ok   = true;
 			else :
-				ob_start(); $grw_ok = approach_google_reviews_render(); $grw_html = ob_get_clean();
+				ob_start();
+				$grw_ok   = approach_google_reviews_render();
+				$grw_html = ob_get_clean();
+				if ( $grw_ok ) :
+					echo $grw_html; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside the renderer.
+				else :
+					echo $grw_html; // phpcs:ignore WordPress.Security.EscapeOutput -- admin-only note.
+					// Nothing configured: point people at the real listing rather than showing a made-up quote.
+					$grw_place = approach_google_place();
+					?>
+					<div class="mx-auto max-w-[1120px] text-center">
+						<?php approach_icon( 'quote', 'mx-auto size-10 text-[#1b473e]' ); ?>
+						<p class="mx-auto mt-7 max-w-2xl font-serif text-3xl leading-[1.2] italic tracking-[-.025em] md:text-4xl">
+							<?php esc_html_e( 'Our students say it best. Read their reviews on Google.', 'approach-tax' ); ?>
+						</p>
+						<div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+							<a class="button-dark" href="<?php echo esc_url( 'https://www.google.com/maps?cid=' . $grw_place['cid'] ); ?>" target="_blank" rel="noopener">
+								<?php esc_html_e( 'See all reviews', 'approach-tax' ); ?> <?php approach_icon( 'arrow', 'size-4' ); ?>
+							</a>
+							<a class="button-light" href="<?php echo esc_url( 'https://search.google.com/local/writereview?placeid=' . $grw_place['ftid'] ); ?>" target="_blank" rel="noopener">
+								<?php esc_html_e( 'Write a review', 'approach-tax' ); ?>
+							</a>
+						</div>
+					</div>
+				<?php
+				endif;
 			endif;
 			?>
-			<?php if ( $grw_ok ) : echo $grw_html; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside the renderer. ?>
-			<?php else : ?>
-				<?php
-				echo $grw_html; // phpcs:ignore WordPress.Security.EscapeOutput -- admin-only note.
-				// Nothing configured: point people at the real listing rather than showing a made-up quote.
-				$grw_place = approach_google_place();
-				?>
-				<div class="mx-auto max-w-[1120px] text-center">
-					<?php approach_icon( 'quote', 'mx-auto size-10 text-[#1b473e]' ); ?>
-					<p class="mx-auto mt-7 max-w-2xl font-serif text-3xl leading-[1.2] italic tracking-[-.025em] md:text-4xl">
-						<?php esc_html_e( 'Our students say it best. Read their reviews on Google.', 'approach-tax' ); ?>
-					</p>
-					<div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-						<a class="button-dark" href="<?php echo esc_url( 'https://www.google.com/maps?cid=' . $grw_place['cid'] ); ?>" target="_blank" rel="noopener">
-							<?php esc_html_e( 'See all reviews', 'approach-tax' ); ?> <?php approach_icon( 'arrow', 'size-4' ); ?>
-						</a>
-						<a class="button-light" href="<?php echo esc_url( 'https://search.google.com/local/writereview?placeid=' . $grw_place['ftid'] ); ?>" target="_blank" rel="noopener">
-							<?php esc_html_e( 'Write a review', 'approach-tax' ); ?>
-						</a>
-					</div>
-				</div>
-			<?php endif; ?>
 		</div>
 	</section>
 
