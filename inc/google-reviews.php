@@ -93,15 +93,55 @@ function approach_google_manual_default() {
 	) );
 }
 
-/** Reviews typed into the Customizer (no API key needed). */
+/**
+ * Reviews typed into the Customizer (no API key needed).
+ *
+ * One review per line, in the form "Name | When | Stars | Text". Two things are deliberately
+ * forgiving, because this is hand-typed text and a dropped line means a review silently disappears:
+ *
+ * - Only the first three pipes are treated as separators, so a pipe inside the review text itself
+ *   ("... we called back | twice") stays part of the text.
+ * - The date is optional. "Name | 5 | Great class" is understood as a 5-star review with no date,
+ *   which is what someone types when they do not know Google's "6 days ago" wording.
+ *
+ * A line is only skipped when it has no name, no text, or no star count at all.
+ */
 function approach_google_manual_reviews() {
 	$raw     = (string) get_theme_mod( 'approach_google_manual_reviews', approach_google_manual_default() );
 	$reviews = array();
 	foreach ( preg_split( '/\r\n|\r|\n/', $raw ) as $line ) {
+		$line = trim( $line );
+		if ( '' === $line ) {
+			continue;
+		}
+		// Preferred form: "Name | When | Stars | Text". Splitting on the first three pipes keeps any
+		// pipes that appear inside the review text itself.
 		$parts = array_map( 'trim', explode( '|', $line, 4 ) );
+		if ( count( $parts ) < 4 || ! ctype_digit( (string) $parts[2] ) ) {
+			// "Name | Stars | Text" (no date), or a line that has no second field at all. Use the
+			// first field that is a plain number as the star count and keep the rest as the text.
+			$fields = array_map( 'trim', explode( '|', $line ) );
+			$at     = false;
+			foreach ( $fields as $i => $f ) {
+				if ( $i > 0 && ctype_digit( $f ) ) {
+					$at = $i;
+					break;
+				}
+			}
+			if ( false === $at || $at >= count( $fields ) - 1 ) {
+				continue;
+			}
+			$parts = array(
+				$fields[0],
+				'',
+				$fields[ $at ],
+				implode( ' | ', array_slice( $fields, $at + 1 ) ),
+			);
+		}
 		if ( count( $parts ) < 4 || '' === $parts[0] || '' === $parts[3] ) {
 			continue;
 		}
+		// "when" may legitimately be empty; the star count falls back to 5.
 		$reviews[] = array(
 			'author' => $parts[0],
 			'photo'  => '',
@@ -206,7 +246,10 @@ add_action( 'customize_save_after', function () {
 } );
 
 function approach_google_stars( $rating ) {
-	$full = (int) round( $rating );
+	// Clamp before casting: an out-of-range Customizer value (or a malformed API response) used to be
+	// able to produce more than five <svg> elements or a negative loop bound. round() itself is kept
+	// because it is right for the half-star case: 4.4 rounds to 4 and 4.5 rounds to 5.
+	$full = max( 0, min( 5, (int) round( $rating ) ) );
 	$out  = '<span class="grw-stars" role="img" aria-label="' . esc_attr( sprintf( '%s out of 5 stars', number_format_i18n( $rating, 1 ) ) ) . '">';
 	for ( $i = 1; $i <= 5; $i++ ) {
 		$out .= '<svg viewBox="0 0 24 24" class="' . ( $i <= $full ? 'on' : '' ) . '" aria-hidden="true"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8Z"/></svg>';
@@ -232,7 +275,11 @@ function approach_google_reviews_render() {
 	}
 
 	$all_url   = ! empty( $data['id'] ) ? 'https://search.google.com/local/reviews?placeid=' . rawurlencode( $data['id'] ) : 'https://www.google.com/maps?cid=' . $place['cid'];
-	$write_url = ! empty( $data['id'] ) ? 'https://search.google.com/local/writereview?placeid=' . rawurlencode( $data['id'] ) : $all_url;
+	// "Write a review" is a different action from "read reviews". Without a resolved Place ID the old
+	// code fell back to $all_url, so the button just reopened the listing. The feature id (ftid) from
+	// the Maps link works in the writereview endpoint too, so use it before giving up.
+	$write_ref = ! empty( $data['id'] ) ? $data['id'] : $place['ftid'];
+	$write_url = $write_ref ? 'https://search.google.com/local/writereview?placeid=' . rawurlencode( $write_ref ) : $all_url;
 	?>
 	<div class="grw" data-grw>
 		<div class="grw-head">
@@ -244,7 +291,7 @@ function approach_google_reviews_render() {
 					<p class="grw-meta">
 						<strong><?php echo esc_html( number_format_i18n( $data['rating'], 1 ) ); ?></strong>
 						<?php echo approach_google_stars( $data['rating'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-						<?php if ( $data['count'] > 0 ) : ?><span><?php echo esc_html( sprintf( _n( '%s Google review', '%s Google reviews', $data['count'], 'approach-tax' ), number_format_i18n( $data['count'] ) ) ); ?></span><?php endif; ?>
+						<?php if ( $data['count'] > 0 ) : ?><span><?php echo esc_html( sprintf( _n( '%s Google review', '%s Google reviews', (int) $data['count'], 'approach-tax' ), number_format_i18n( $data['count'] ) ) ); ?></span><?php endif; ?>
 					</p>
 					<?php else : ?>
 					<p class="grw-meta"><span>Reviews on Google</span></p>
@@ -272,7 +319,7 @@ function approach_google_reviews_render() {
 							<?php else : ?>
 								<span class="grw-author"><?php echo esc_html( $r['author'] ); ?></span>
 							<?php endif; ?>
-							<span class="grw-when"><?php echo esc_html( $r['when'] ); ?></span>
+							<?php if ( ! empty( $r['when'] ) ) : ?><span class="grw-when"><?php echo esc_html( $r['when'] ); ?></span><?php endif; ?>
 						</div>
 						<?php echo approach_google_logo(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 					</header>
@@ -282,7 +329,8 @@ function approach_google_reviews_render() {
 			<?php endforeach; ?>
 		</div>
 
-		<div class="grw-nav">
+		<?php // Hidden until the script confirms the track actually overflows; otherwise these arrows, which do nothing, are shown to every visitor. ?>
+		<div class="grw-nav" hidden>
 			<button type="button" data-grw-prev aria-label="<?php esc_attr_e( 'Previous reviews', 'approach-tax' ); ?>"><?php approach_icon( 'arrow', 'size-4' ); ?></button>
 			<button type="button" data-grw-next aria-label="<?php esc_attr_e( 'Next reviews', 'approach-tax' ); ?>"><?php approach_icon( 'arrow', 'size-4' ); ?></button>
 		</div>

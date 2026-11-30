@@ -48,10 +48,17 @@
 .grw-author{font-weight:800;font-size:.95rem;color:#050D36;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 a.grw-author:hover{text-decoration:underline}
 .grw-when{font-size:.75rem;font-weight:600;color:#70817f}
-.grw-text{margin:0;font-size:.92rem;line-height:1.65;color:#3d5350;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+/* No clamp in the base rule: without JavaScript the whole review is readable. main.js adds
+   .is-clamped only when the text really overflows, and then offers a "Read more" toggle. */
+.grw-text{margin:0;font-size:.92rem;line-height:1.65;color:#3d5350}
+.grw-text.is-clamped{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.grw-more{border:0;background:none;padding:0;margin-top:.45rem;font:inherit;font-size:.85rem;font-weight:600;color:#050D36;text-decoration:underline;cursor:pointer}
+.grw-more:hover{color:#FF6652}
 .grw-nav{display:flex;justify-content:center;gap:.75rem;margin-top:.75rem}
+.grw-nav[hidden]{display:none}
 .grw-nav button{display:grid;place-items:center;width:2.9rem;height:2.9rem;border-radius:50%;border:1px solid rgba(5,13,54,.35);background:transparent;color:#050D36;cursor:pointer;transition:all .18s}
-.grw-nav button:hover{background:#050D36;color:#fff}
+.grw-nav button:hover:not(:disabled){background:#050D36;color:#fff}
+.grw-nav button:disabled{opacity:.3;cursor:default}
 .grw-nav button:first-child svg{transform:rotate(180deg)}
 .grw-admin-note{margin:0 auto 1.5rem;max-width:44rem;background:#fff;border-radius:1rem;padding:.9rem 1.2rem;font-size:.8rem;font-weight:700;color:#a33b2d}
 @media (max-width:900px){.grw-card{flex-basis:calc((100% - 1.1rem)/2)}}

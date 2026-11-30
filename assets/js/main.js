@@ -91,15 +91,64 @@
   document.querySelectorAll('[data-grw]').forEach(function (w) {
     var track = w.querySelector('[data-grw-track]');
     if (!track) return;
-    function step(dir) {
-      var card = track.querySelector('.grw-card');
-      var by = card ? card.getBoundingClientRect().width + 18 : track.clientWidth * 0.8;
-      track.scrollBy({ left: dir * by, behavior: 'smooth' });
-    }
     var prev = w.querySelector('[data-grw-prev]');
     var next = w.querySelector('[data-grw-next]');
+    var nav = w.querySelector('.grw-nav');
+
+    function step(dir) {
+      var card = track.querySelector('.grw-card');
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 18;
+      var by = card ? card.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
+      track.scrollBy({ left: dir * by, behavior: 'smooth' });
+    }
+
+    // Long reviews used to be cut off mid-sentence by -webkit-line-clamp with no way to read the
+    // rest. Only clamp when the text really overflows, and always pair the clamp with a toggle.
+    track.querySelectorAll('.grw-text').forEach(function (p) {
+      // Measure the natural height first: scrollHeight is unreliable under -webkit-line-clamp in
+      // some engines (it can just report the clipped box), but comparing the two heights is exact.
+      var natural = p.getBoundingClientRect().height;
+      p.classList.add('is-clamped');
+      if (p.getBoundingClientRect().height >= natural - 2) {
+        p.classList.remove('is-clamped'); // fits already: no clamp, no needless button
+        return;
+      }
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'grw-more';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = 'Read more';
+      btn.addEventListener('click', function () {
+        var collapsed = p.classList.toggle('is-clamped');
+        btn.setAttribute('aria-expanded', String(!collapsed));
+        btn.textContent = collapsed ? 'Read more' : 'Show less';
+        // Expanding a card changes the track height; re-evaluate the arrows afterwards.
+        requestAnimationFrame(sync);
+      });
+      p.insertAdjacentElement('afterend', btn);
+    });
+
+    // With one or two reviews every card already fits, so the arrows did nothing when clicked.
+    // Hide them (and the whole nav row) unless there is actually something to scroll.
+    function sync() {
+      var overflow = track.scrollWidth - track.clientWidth > 4;
+      if (nav) nav.hidden = !overflow;
+      if (!overflow) return;
+      var left = track.scrollLeft;
+      var max = track.scrollWidth - track.clientWidth;
+      if (prev) prev.disabled = left <= 2;
+      if (next) next.disabled = left >= max - 2;
+    }
+
     if (prev) prev.addEventListener('click', function () { step(-1); });
     if (next) next.addEventListener('click', function () { step(1); });
+
+    track.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    // Web fonts / images can change the width after load, so re-check once the page settles.
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(sync); }
+    sync();
   });
 
   /* ---------- Programs: "Load more" reveals the older cards, 3 at a time ---------- */
