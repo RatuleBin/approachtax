@@ -216,15 +216,23 @@ $avatars = array(
 			?>
 			<?php if ( $grw_ok ) : echo $grw_html; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside the renderer. ?>
 			<?php else : ?>
-				<?php echo $grw_html; // phpcs:ignore WordPress.Security.EscapeOutput -- admin-only note. ?>
+				<?php
+				echo $grw_html; // phpcs:ignore WordPress.Security.EscapeOutput -- admin-only note.
+				// Nothing configured: point people at the real listing rather than showing a made-up quote.
+				$grw_place = approach_google_place();
+				?>
 				<div class="mx-auto max-w-[1120px] text-center">
 					<?php approach_icon( 'quote', 'mx-auto size-10 text-[#1b473e]' ); ?>
-					<blockquote class="mx-auto mt-7 max-w-4xl font-serif text-3xl leading-[1.2] italic tracking-[-.025em] md:text-5xl">
-						“The lessons made complicated tax concepts feel simple. For the first time, I felt ready—not just for an exam, but for real clients.”
-					</blockquote>
-					<div class="mt-8">
-						<p class="font-extrabold">Danielle R.</p>
-						<p class="mt-1 text-sm font-semibold text-[#1b473e]">Approach Tax learner</p>
+					<p class="mx-auto mt-7 max-w-2xl font-serif text-3xl leading-[1.2] italic tracking-[-.025em] md:text-4xl">
+						<?php esc_html_e( 'Our students say it best. Read their reviews on Google.', 'approach-tax' ); ?>
+					</p>
+					<div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+						<a class="button-dark" href="<?php echo esc_url( 'https://www.google.com/maps?cid=' . $grw_place['cid'] ); ?>" target="_blank" rel="noopener">
+							<?php esc_html_e( 'See all reviews', 'approach-tax' ); ?> <?php approach_icon( 'arrow', 'size-4' ); ?>
+						</a>
+						<a class="button-light" href="<?php echo esc_url( 'https://search.google.com/local/writereview?placeid=' . $grw_place['ftid'] ); ?>" target="_blank" rel="noopener">
+							<?php esc_html_e( 'Write a review', 'approach-tax' ); ?>
+						</a>
 					</div>
 				</div>
 			<?php endif; ?>
