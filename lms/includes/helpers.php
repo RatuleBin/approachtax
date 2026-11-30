@@ -49,6 +49,18 @@ function approach_lms_from_minor_units( $minor, $currency ) {
 	return approach_lms_is_zero_decimal( $currency ) ? (float) $minor : ( (float) $minor ) / 100;
 }
 
+/**
+ * Cut a string to a maximum length without needing the (optional) mbstring extension.
+ * Used for the Stripe metadata fields, which have a hard character limit.
+ */
+function approach_lms_substr( $text, $length ) {
+	$text = (string) $text;
+	if ( function_exists( 'mb_substr' ) ) {
+		return mb_substr( $text, 0, $length );
+	}
+	return substr( $text, 0, $length );
+}
+
 function approach_lms_money( $minor, $currency = 'usd' ) {
 	$amount = approach_lms_from_minor_units( $minor, $currency );
 	$symbols = array( 'usd' => '$', 'eur' => '€', 'gbp' => '£', 'cad' => 'CA$', 'aud' => 'A$', 'htg' => 'G', 'bdt' => '৳' );

@@ -145,6 +145,11 @@ function approach_news_demo_ids() {
 	return get_posts( array( 'post_type' => 'tax_news', 'post_status' => 'any', 'meta_key' => '_tn_demo', 'meta_value' => '1', 'fields' => 'ids', 'numberposts' => 100 ) );
 }
 
+/** Demo cover images. Tracked on their own so a demo post whose cover was swapped still loses its image. */
+function approach_news_demo_attachment_ids() {
+	return get_posts( array( 'post_type' => 'attachment', 'post_status' => 'any', 'meta_key' => '_tn_demo', 'meta_value' => '1', 'fields' => 'ids', 'numberposts' => 200 ) );
+}
+
 /** Copy a bundled image into the Media Library and return the attachment id. */
 function approach_news_demo_attach( $file, $title, $parent ) {
 	$path = APPROACH_NEWS_DIR . 'assets/demo/' . $file . '.jpg';
@@ -221,14 +226,19 @@ function approach_news_demo_import() {
 }
 
 function approach_news_demo_remove() {
-	$n = 0;
+	// Collect the images before deleting the posts: deleting a post first would lose the link.
+	$images = approach_news_demo_attachment_ids();
+	$n      = 0;
 	foreach ( approach_news_demo_ids() as $id ) {
-		$thumb = get_post_thumbnail_id( $id );
+		$thumb    = get_post_thumbnail_id( $id );
+		$images[] = $thumb;
 		wp_delete_post( $id, true );
-		if ( $thumb && '1' === get_post_meta( $thumb, '_tn_demo', true ) ) {
-			wp_delete_attachment( $thumb, true );
-		}
 		$n++;
+	}
+	foreach ( array_unique( array_filter( array_map( 'intval', $images ) ) ) as $att ) {
+		if ( '1' === get_post_meta( $att, '_tn_demo', true ) ) {
+			wp_delete_attachment( $att, true );
+		}
 	}
 	return $n;
 }
