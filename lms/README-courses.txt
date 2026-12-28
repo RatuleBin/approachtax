@@ -208,17 +208,18 @@ MASTERING THE INDIVIDUAL TAX RETURN — 8-WEEK STARTER COURSE  [starter data]
   529, 530, 536, instructor-provided 2025 software, Windows computer required), then Weeks 1-8 as modules,
   each with explanation lessons, a hands-on practice knowledge check, and a final exam ("Counts as Final
   exam") in Week 8. 49 lessons in total. Price, image, badge and learner label are unchanged.
-- SLIDES: each week has "Slides: ..." lessons linked to the class PowerPoint decks on Google Drive
+- SLIDES: each week has "Slides: ..." lessons linked to the class PowerPoint decks hosted on the site
+  itself (wp-content/uploads/2026/12/...), which the dashboard shows in its own slide viewer
   (Foundations / Filing Requirements / Filing Status in Week 1; Dependents and Residency Status in Week 2;
   Gross Income in Week 3; Deductions in Week 4; Credits in Week 5; Schedule C in Week 6; State Income Tax
-  in Week 7). Week 8 and the amendments half of Week 7 have no deck in that folder yet, so those lessons
-  are taught from their text sections and practice exercises until a deck is added.
-- PRIVACY: the slide lessons use Google Drive preview links (share = anyone with the link), because that
-  is how the decks were supplied. Google's preview is shown to enrolled students, but the links are
-  anyone-with-the-link decks, and this repository is public, so treat the links as public. For a paid
-  course, download each deck and re-upload it in the lesson with "Upload private PDF or PowerPoint"
-  (leave "Let students download" unticked), then clear the File link. Students then see the slides in the
-  locked viewer and never receive an address.
+  in Week 7 \u2014 that deck also contains the Form 1040-X amendments section). Week 8 has no deck yet, so
+  those lessons are taught from their text sections and practice exercises until a deck is added.
+- PRIVACY: with these site-hosted .pptx links, enrolled students see the slides in the locked viewer and
+  never receive the file's address from the dashboard (the server fetches and caches the deck). BUT the
+  files themselves sit in the public uploads folder and this repository is public, so anyone who knows a
+  direct URL can download the deck. For a paid course, re-upload each deck in its lesson with
+  "Upload private PDF or PowerPoint" (leave "Let students download" unticked), then clear the File
+  link \u2014 the copy in the locked folder is then the only one students can reach.
 - IMPORT: the starter importer never overwrites an existing course slug. A site that already imported the
   old placeholder version will NOT pick this up by importing again. Either edit the existing course in
   Approach LMS > Courses (the new text/quiz content is in data/sample-courses.json), or \u2014 only if no
