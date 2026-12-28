@@ -2,8 +2,8 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
 /**
- * Import the three original courses (structure, prices and sample quizzes) so the site is not empty.
- * Lesson text is left blank for you to fill in from the course editor.
+ * Import the starter course (Mastering the Individual Tax Return, the full 8-week
+ * course) so the site is not empty. Lessons include text sections and quizzes.
  *
  * @return int Number of courses created.
  */

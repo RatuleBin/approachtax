@@ -97,9 +97,9 @@ function approach_news_demo_items() {
 		array(
 			'img' => 'credit-services', 'cat' => 'external', 'days' => 18,
 			'title' => 'Why tax pros are adding credit services to their practice',
-			'summary' => 'Selected reading for students of the Credit System program.',
+			'summary' => 'Selected reading for tax preparers adding credit services.',
 			'source_name' => 'Example Finance Journal', 'original_url' => 'https://example.com/tax-pros-credit-services',
-			'body' => '<p>Many preparers already know their clients&rsquo; finances better than anyone. This piece looks at why more of them are offering credit-related services as a second income stream, which fits well with what you learn in our Credit System program.</p><p><em>Demo post: replace the source name and link with a real article, or delete it.</em></p>',
+			'body' => '<p>Many preparers already know their clients&rsquo; finances better than anyone. This piece looks at why more of them are offering credit-related services as a second income stream.</p><p><em>Demo post: replace the source name and link with a real article, or delete it.</em></p>',
 		),
 		array(
 			'img' => 'afsp-explained', 'cat' => 'approachtax', 'days' => 21,

@@ -7,7 +7,7 @@ Requires: the "Approach Tax 2027" theme (for the student dashboard page), WordPr
 
 INSTALL
 1. Plugins > Add New > Upload Plugin > approach-courses.zip > Install > Activate.
-2. Approach LMS > Settings > "Import starter courses" (optional: loads your 3 existing courses).
+2. Approach LMS > Settings > "Import starter courses" (optional: loads your Mastering the Individual Tax Return course).
 3. Connect Stripe (below).
 
 DEMO / TEST MODE (default until Stripe keys are added)  [new in 1.2.0]
@@ -109,7 +109,7 @@ REVIEWS (public reviews under each course)  [new in 1.3.0, replaces Community]
     Approve first ....... if Yes, new reviews stay hidden from the public until you approve them (you get an email).
     Largest video upload  default 50 MB. The server limit still applies. A YouTube link works for longer videos.
 - You get an email for each new review (same switch as "Notify me of new sales").
-- Put the reviews of one course on any page: [approach_reviews course="credit-system"].
+- Put the reviews of one course on any page: [approach_reviews course="individual-tax-return"].
 - Uploaded files are saved in wp-content/uploads/approach-reviews/ with random file names.
 - Limits: 6 review attempts per person per hour; text up to 2,000 characters.
 - If you use a cache plugin, exclude /wp-json/approach/ from caching (reviews are loaded live from there).
@@ -176,8 +176,8 @@ GOOGLE DRIVE VIDEOS, PRIVATE PDFs & POWERPOINT SLIDES  [1.3.2 / 1.4.0 / 1.4.1]
 
 SHORTCODES (any page, including Elementor's Shortcode widget)
   [approach_courses]                     grid of all published courses with Enroll buttons
-  [approach_reviews course="credit-system"]   the public reviews of one course (stars, text, photos, video)
-  [approach_enroll course="credit-system" label="Enroll now"]
+  [approach_reviews course="individual-tax-return"]   the public reviews of one course (stars, text, photos, video)
+  [approach_enroll course="individual-tax-return" label="Enroll now"]
 
 NOTES
 - Caching: the payment return page runs through admin-post.php so page-cache plugins (LiteSpeed, WP Rocket)
