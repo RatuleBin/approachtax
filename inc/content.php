@@ -21,8 +21,6 @@ function approach_courses() {
 	// Fallback (plugin not active): the original static cards, display only.
 	$static = array(
 		array( 'Most popular', 'Mastering the Individual Tax Return', 'A comprehensive 8-week course: Form 1040 foundations to a full mock-return simulation.', '49 lessons', '570 learners', '$500', 'individual-tax-return', 'course-tax.jpeg' ),
-		array( 'Business essentials', 'Mastering the Credit System', 'Understand credit fundamentals and guide clients toward stronger financial outcomes.', '6 lessons', '14 learners', '$500', 'credit-system', 'course-credit.jpeg' ),
-		array( 'Full access', 'Haitian Pro Traders Hub', 'A practical learning community built to turn knowledge into repeatable skills.', '15 lessons', '268 learners', '$1,000', 'haitian-pro-traders', 'course-trading.jpeg' ),
 	);
 	$out = array();
 	foreach ( $static as $i => $c ) {

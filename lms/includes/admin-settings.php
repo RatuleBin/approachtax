@@ -220,7 +220,7 @@ function approach_lms_page_settings() {
 
 		<hr>
 		<h2><?php esc_html_e( 'Starter content', 'approach-courses' ); ?></h2>
-		<p><?php esc_html_e( 'Import your three existing courses (Individual Tax Return, Credit System, Pro Traders Hub) with their modules, lessons, prices and images. Existing courses are never duplicated. Lesson text is empty, so add it from each course editor.', 'approach-courses' ); ?></p>
+		<p><?php esc_html_e( 'Import your course (Mastering the Individual Tax Return) with its modules, lessons, price and image. Existing courses are never duplicated.', 'approach-courses' ); ?></p>
 		<form method="post">
 			<?php wp_nonce_field( 'approach_import_sample' ); ?>
 			<input type="hidden" name="approach_import" value="1">
@@ -230,8 +230,8 @@ function approach_lms_page_settings() {
 		<hr>
 		<h2><?php esc_html_e( 'Shortcodes', 'approach-courses' ); ?></h2>
 		<p><code>[approach_courses]</code> — <?php esc_html_e( 'a grid of all published courses with Enroll buttons.', 'approach-courses' ); ?></p>
-		<p><code>[approach_reviews course="credit-system"]</code> — <?php esc_html_e( 'the reviews of one course on any page (reviews already show under each course in the grid above, and students get a Review button on their dashboard).', 'approach-courses' ); ?></p>
-		<p><code>[approach_enroll course="credit-system" label="Enroll now"]</code> — <?php esc_html_e( 'a single Enroll button for any page, including Elementor (use the Shortcode widget).', 'approach-courses' ); ?></p>
+		<p><code>[approach_reviews course="individual-tax-return"]</code> — <?php esc_html_e( 'the reviews of one course on any page (reviews already show under each course in the grid above, and students get a Review button on their dashboard).', 'approach-courses' ); ?></p>
+		<p><code>[approach_enroll course="individual-tax-return" label="Enroll now"]</code> — <?php esc_html_e( 'a single Enroll button for any page, including Elementor (use the Shortcode widget).', 'approach-courses' ); ?></p>
 	</div>
 	<?php
 }
