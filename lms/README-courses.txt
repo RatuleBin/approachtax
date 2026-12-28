@@ -200,3 +200,26 @@ Paste a link in the lesson's "File link" and students see it previewed in the da
 - PDF link: the server fetches it and streams it privately (needs a direct link to the .pdf).
 - PowerPoint (.pptx) link: drawn slide by slide in the private viewer (needs a direct file link).
 Turn the Canva/Google embeds off with: add_filter( 'approach_lms_allow_link_embeds', '__return_false' );
+
+MASTERING THE INDIVIDUAL TAX RETURN — 8-WEEK STARTER COURSE  [starter data]
+- The "individual-tax-return" entry in data/sample-courses.json is now the full 8-week course from the
+  instructor's syllabus (Patrick Philizaire, MBA, EA): a "Before you begin" module (schedule: one day a
+  week, Fri/Sat/Sun/Mon, 7:00-11:00 PM EST on Zoom; materials: IRS publications 17, 501, 502, 503, 505,
+  529, 530, 536, instructor-provided 2025 software, Windows computer required), then Weeks 1-8 as modules,
+  each with explanation lessons, a hands-on practice knowledge check, and a final exam ("Counts as Final
+  exam") in Week 8. 49 lessons in total. Price, image, badge and learner label are unchanged.
+- SLIDES: each week has "Slides: ..." lessons linked to the class PowerPoint decks on Google Drive
+  (Foundations / Filing Requirements / Filing Status in Week 1; Dependents and Residency Status in Week 2;
+  Gross Income in Week 3; Deductions in Week 4; Credits in Week 5; Schedule C in Week 6; State Income Tax
+  in Week 7). Week 8 and the amendments half of Week 7 have no deck in that folder yet, so those lessons
+  are taught from their text sections and practice exercises until a deck is added.
+- PRIVACY: the slide lessons use Google Drive preview links (share = anyone with the link), because that
+  is how the decks were supplied. Google's preview is shown to enrolled students, but the links are
+  anyone-with-the-link decks, and this repository is public, so treat the links as public. For a paid
+  course, download each deck and re-upload it in the lesson with "Upload private PDF or PowerPoint"
+  (leave "Let students download" unticked), then clear the File link. Students then see the slides in the
+  locked viewer and never receive an address.
+- IMPORT: the starter importer never overwrites an existing course slug. A site that already imported the
+  old placeholder version will NOT pick this up by importing again. Either edit the existing course in
+  Approach LMS > Courses (the new text/quiz content is in data/sample-courses.json), or \u2014 only if no
+  student is enrolled \u2014 delete the old course and import starter courses again.

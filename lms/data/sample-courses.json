@@ -3,212 +3,1584 @@
   "slug": "individual-tax-return",
   "title": "Mastering the Individual Tax Return",
   "shortTitle": "Individual Tax Return",
-  "instructor": "Approach Tax Education Team",
-  "description": "Build the practical knowledge and confidence to prepare an accurate individual return from intake through filing.",
+  "instructor": "Patrick Philizaire, MBA, EA",
+  "description": "A comprehensive 8-week course on preparing individual tax returns: Form 1040 foundations, dependents and residency, income, deductions, credits, Schedule C, state returns and amendments — ending with a full mock-return simulation. One live 4-hour session a week, 7:00–11:00 PM EST.",
   "image": "course-tax.jpeg",
   "eyebrow": "Most popular",
   "price": 500,
   "learners": "570 learners",
   "modules": [
    {
-    "id": "foundations",
-    "title": "Tax preparation foundations",
-    "description": "Set up your workflow and understand the complete return process.",
+    "id": "before-you-begin",
+    "title": "Before you begin: schedule, materials and format",
+    "description": "Set up Zoom, your computer and your IRS publications, and see how each live session is structured.",
     "lessons": [
      {
-      "id": "welcome",
-      "title": "Welcome and course roadmap",
-      "type": "video",
-      "meta": "08:42",
-      "minutes": 10,
-      "kind": "lesson",
-      "videoUrl": "",
-      "fileUrl": "",
-      "allowDownload": false,
-      "sections": [],
-      "quiz": []
-     },
-     {
-      "id": "workflow",
-      "title": "The tax preparation workflow",
-      "type": "video",
-      "meta": "21:18",
-      "minutes": 25,
-      "kind": "lesson",
-      "videoUrl": "",
-      "fileUrl": "",
-      "allowDownload": false,
-      "sections": [],
-      "quiz": []
-     },
-     {
-      "id": "checklist",
-      "title": "Client intake checklist",
-      "type": "pdf",
-      "meta": "PDF · 4 pages",
+      "id": "welcome-to-mitr",
+      "title": "Welcome to Mastering the Individual Tax Return",
+      "type": "document",
+      "meta": "",
       "minutes": 15,
       "kind": "lesson",
       "videoUrl": "",
       "fileUrl": "",
       "allowDownload": false,
-      "sections": [],
+      "sections": [
+       {
+        "title": "Welcome",
+        "paragraphs": [
+         "Welcome to “Mastering the Individual Tax Return.” This focused eight-week program is designed to build your confidence and skills in preparing individual tax returns.",
+         "You will gain a thorough understanding of the key elements of individual taxation, covering the essential topics you need for the upcoming tax season — practical knowledge you can apply immediately, whether you are assisting clients or filing your own taxes."
+        ],
+        "points": []
+       },
+       {
+        "title": "What the eight weeks cover",
+        "paragraphs": [],
+        "points": [
+         "Week 1 — Foundation: understanding Form 1040, filing requirements and filing status",
+         "Week 2 — Dependents and residency status",
+         "Week 3 — Income, Part I: earned, unearned and capital-gain income",
+         "Week 4 — Deductions and taxable income",
+         "Week 5 — Tax credits",
+         "Week 6 — Schedule C: self-employment income",
+         "Week 7 — State tax returns and amendments",
+         "Week 8 — Full practice and simulation: a complete mock return"
+        ]
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "schedule-and-format",
+      "title": "Class schedule and format",
+      "type": "document",
+      "meta": "",
+      "minutes": 10,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Schedule",
+        "paragraphs": [],
+        "points": [
+         "Duration: eight (8) weeks",
+         "Format: one selected day per week",
+         "Available days: Friday, Saturday, Sunday or Monday",
+         "Time: 7:00 PM – 11:00 PM EST",
+         "Session length: 4 hours per session",
+         "Classes are held live on Zoom. Please engage actively — ask questions and join the discussions."
+        ]
+       },
+       {
+        "title": "How each session works",
+        "paragraphs": [
+         "Explanation first: each session begins with a thorough explanation of the topics, so you understand the material before you touch the software.",
+         "Software practice second: after the explanation, you complete hands-on practice in tax software to apply what you just learned.",
+         "This structure gives you both theoretical knowledge and practical experience — and the confidence that comes from doing it yourself."
+        ],
+        "points": []
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "materials-you-need",
+      "title": "Materials you need",
+      "type": "document",
+      "meta": "",
+      "minutes": 10,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Materials needed",
+        "paragraphs": [],
+        "points": [
+         "IRS publications, such as 17, 501, 502, 503, 505, 529, 530 and 536",
+         "Access to Zoom for the live sessions",
+         "2025 tax software — provided by the instructor",
+         "A Windows-based computer is required to participate in this course"
+        ]
+       },
+       {
+        "title": "Your instructor",
+        "paragraphs": [
+         "Patrick Philizaire, MBA, EA — Instructor, Mastering the Individual Tax Return.",
+         "Questions? Email approachtax@gmail.com or call (321) 440-3436."
+        ],
+        "points": []
+       }
+      ],
       "quiz": []
      }
     ]
    },
    {
-    "id": "income",
-    "title": "Income and filing status",
-    "description": "Classify income correctly and choose the appropriate filing status.",
+    "id": "week-1-form-1040",
+    "title": "Week 1 — Foundation: Understanding Form 1040",
+    "description": "The anatomy of Form 1040, who must file, and how to choose the correct filing status.",
     "lessons": [
+     {
+      "id": "anatomy-of-form-1040",
+      "title": "The anatomy of Form 1040",
+      "type": "document",
+      "meta": "",
+      "minutes": 50,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "The anatomy of Form 1040",
+        "paragraphs": [
+         "Before any numbers go into software, you need to know what the form itself is telling you. This lesson walks through the full Form 1040 section by section, so every later week has a place to land."
+        ],
+        "points": [
+         "A presentation of the full Form 1040",
+         "What each section represents",
+         "How income flows through the return",
+         "Importance of accuracy in each section"
+        ]
+       },
+       {
+        "title": "How income flows through the return",
+        "paragraphs": [
+         "Income entered early on the return flows down through the rest of the form: totals are built from the lines above them, so an error in one section quietly changes every figure that follows. That is why accuracy in each section matters — not just the final answer."
+        ],
+        "points": []
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "filing-requirements",
+      "title": "Filing requirements: who must file",
+      "type": "document",
+      "meta": "",
+      "minutes": 50,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Filing requirements",
+        "paragraphs": [
+         "Not everyone is required to file, and some people must file even when their income looks simple. Learn the filing-requirement tests — gross income thresholds and the situations that create a filing obligation — before you prepare anything."
+        ],
+        "points": [
+         "Who must file",
+         "Gross income thresholds",
+         "Situational filing requirements"
+        ]
+       }
+      ],
+      "quiz": []
+     },
      {
       "id": "filing-status",
-      "title": "Choosing a filing status",
-      "type": "video",
-      "meta": "18:25",
-      "minutes": 30,
-      "kind": "lesson",
-      "videoUrl": "",
-      "fileUrl": "",
-      "allowDownload": false,
-      "sections": [],
-      "quiz": []
-     },
-     {
-      "id": "income-documents",
-      "title": "Understanding W-2 and 1099 forms",
-      "type": "video",
-      "meta": "26:10",
-      "minutes": 30,
-      "kind": "lesson",
-      "videoUrl": "",
-      "fileUrl": "",
-      "allowDownload": false,
-      "sections": [],
-      "quiz": []
-     },
-     {
-      "id": "income-guide",
-      "title": "Income document reference guide",
-      "type": "download",
-      "meta": "Workbook · 1.8 MB",
-      "minutes": 20,
-      "kind": "lesson",
-      "videoUrl": "",
-      "fileUrl": "",
-      "allowDownload": false,
-      "sections": [],
-      "quiz": []
-     }
-    ]
-   },
-   {
-    "id": "deductions",
-    "title": "Adjustments, deductions, and credits",
-    "description": "Apply the rules that can reduce taxable income and tax liability.",
-    "lessons": [
-     {
-      "id": "deductions-video",
-      "title": "Standard vs. itemized deductions",
-      "type": "video",
-      "meta": "24:06",
-      "minutes": 30,
-      "kind": "lesson",
-      "videoUrl": "",
-      "fileUrl": "",
-      "allowDownload": false,
-      "sections": [],
-      "quiz": []
-     },
-     {
-      "id": "credit-matrix",
-      "title": "Common tax credits matrix",
-      "type": "pdf",
-      "meta": "PDF · 6 pages",
-      "minutes": 20,
-      "kind": "lesson",
-      "videoUrl": "",
-      "fileUrl": "",
-      "allowDownload": false,
-      "sections": [],
-      "quiz": []
-     },
-     {
-      "id": "case-study",
-      "title": "Practice case: The Jean family",
+      "title": "Filing status",
       "type": "document",
-      "meta": "Exercise · 35 min",
-      "minutes": 35,
+      "meta": "",
+      "minutes": 50,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "The five filing statuses",
+        "paragraphs": [
+         "Filing status is decided by the taxpayer's facts at the start of the process, and it affects the return from the first line to the last. This lesson covers all five statuses and the tax impact of each one."
+        ],
+        "points": [
+         "Single",
+         "Married Filing Jointly",
+         "Married Filing Separately",
+         "Head of Household",
+         "Qualifying Surviving Spouse",
+         "The tax impact of each status"
+        ]
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "week-1-slides-foundations",
+      "title": "Slides: Foundations of Individual Taxation",
+      "type": "document",
+      "meta": "PowerPoint slides",
+      "minutes": 20,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "https://docs.google.com/presentation/d/13QYpPqmCizEUTW2brot5LGdjk_CYo_jx/view",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Slides for this week",
+        "paragraphs": [
+         "These are the slides used in the live session. Open them during class, then review them again while you work through the practice exercises."
+        ],
+        "points": []
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "week-1-slides-filing-requirements",
+      "title": "Slides: Filing Requirements",
+      "type": "document",
+      "meta": "PowerPoint slides",
+      "minutes": 15,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "https://docs.google.com/presentation/d/1hvFEYFzMUTHozmPUtDFhRj-By8C2KjzF/view",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Slides for this week",
+        "paragraphs": [
+         "These are the slides used in the live session. Open them during class, then review them again while you work through the practice exercises."
+        ],
+        "points": []
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "week-1-slides-filing-status",
+      "title": "Slides: Filing Status",
+      "type": "document",
+      "meta": "PowerPoint slides",
+      "minutes": 20,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "https://docs.google.com/presentation/d/1tYubXbVRSDg6Es2oKA5vgwdGDk2ZfIEh/view",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Slides for this week",
+        "paragraphs": [
+         "These are the slides used in the live session. Open them during class, then review them again while you work through the practice exercises."
+        ],
+        "points": []
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "week-1-practice",
+      "title": "Hands-on practice: filing requirement and status",
+      "type": "document",
+      "meta": "Hands-on practice",
+      "minutes": 45,
       "kind": "check",
       "videoUrl": "",
       "fileUrl": "",
       "allowDownload": false,
-      "sections": [],
+      "sections": [
+       {
+        "title": "Hands-on practice",
+        "paragraphs": [
+         "Analyze sample scenarios and determine, for each one, whether a return must be filed and which filing status is proper. Work through the facts before you open the software."
+        ],
+        "points": []
+       }
+      ],
       "quiz": [
        {
-        "question": "What is the best first step when the facts in a client case are incomplete?",
+        "question": "Which list contains all five filing statuses covered in Week 1?",
         "answers": [
-         "Choose the most favorable result",
-         "Document the missing facts and request supporting information",
-         "Reuse the conclusion from a different client"
+         "Single, Married Filing Jointly, Married Filing Separately, Head of Household, Qualifying Surviving Spouse",
+         "Single, Married Filing Jointly, Head of Household",
+         "Single, Married Filing Separately, Qualifying Surviving Spouse"
         ],
-        "correct": 1
+        "correct": 0,
+        "hint": "One of the five statuses applies after a spouse passes away.",
+        "explanation": "The five filing statuses are Single, Married Filing Jointly, Married Filing Separately, Head of Household and Qualifying Surviving Spouse."
+       },
+       {
+        "question": "In a sample scenario, what should you determine before you start entering income?",
+        "answers": [
+         "Whether the taxpayer must file, and the proper filing status",
+         "Which tax software prints the return in color",
+         "The taxpayer's favorite deduction"
+        ],
+        "correct": 0,
+        "hint": "The Week 1 practice starts from the facts, not from the numbers.",
+        "explanation": "Week 1 practice is exactly this: analyze the scenario and determine the filing requirement plus the proper filing status first. Income entry comes after."
+       },
+       {
+        "question": "Why does accuracy matter in every section of Form 1040?",
+        "answers": [
+         "Because only the first page is reviewed by the IRS",
+         "Because income flows through the return, so an error in one section affects later figures",
+         "Because the form is graded line by line"
+        ],
+        "correct": 1,
+        "hint": "Think about what happens to figures below a wrong line.",
+        "explanation": "Income flows through the return from section to section. An error early on changes totals below it, which is why each section must be accurate."
        }
       ]
      }
     ]
    },
    {
-    "id": "filing",
-    "title": "Review, filing, and client delivery",
-    "description": "Complete quality review and deliver a professional client experience.",
+    "id": "week-2-dependents-residency",
+    "title": "Week 2 — Dependents & Residency Status",
+    "description": "Qualifying child vs. qualifying relative, and how residency status changes filing and credits.",
     "lessons": [
      {
-      "id": "review",
-      "title": "Quality review before filing",
-      "type": "video",
-      "meta": "17:45",
+      "id": "dependents",
+      "title": "Dependents: qualifying child vs. qualifying relative",
+      "type": "document",
+      "meta": "",
+      "minutes": 60,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Dependents",
+        "paragraphs": [
+         "Whether a person can be claimed as a dependent changes credits and the whole shape of the return, so the tests have to be applied carefully — never guessed."
+        ],
+        "points": [
+         "Qualifying Child vs. Qualifying Relative",
+         "Relationship, age, residency and support tests",
+         "Child Tax Credit basics"
+        ]
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "residency-status",
+      "title": "Residency status",
+      "type": "document",
+      "meta": "",
+      "minutes": 60,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Residency status",
+        "paragraphs": [
+         "Residency status decides how — and whether — a person files, and it feeds directly into credit eligibility. This lesson classifies each taxpayer first, then looks at the consequences."
+        ],
+        "points": [
+         "U.S. citizen vs. resident vs. nonresident",
+         "Overview of the Substantial Presence Test",
+         "Part-year residency concepts",
+         "Impact on credits and filing eligibility"
+        ]
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "week-2-slides-dependents",
+      "title": "Slides: Dependents",
+      "type": "document",
+      "meta": "PowerPoint slides",
+      "minutes": 20,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "https://docs.google.com/presentation/d/1ZEvGkipkZOMd7iB15JDM0AJYcAfLiL6h/view",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Slides for this week",
+        "paragraphs": [
+         "These are the slides used in the live session. Open them during class, then review them again while you work through the practice exercises."
+        ],
+        "points": []
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "week-2-slides-residency",
+      "title": "Slides: Residency Status",
+      "type": "document",
+      "meta": "PowerPoint slides",
+      "minutes": 20,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "https://docs.google.com/presentation/d/14Cm1lAT372hgqdIaef7AR1C8gvce8vLc/view",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Slides for this week",
+        "paragraphs": [
+         "These are the slides used in the live session. Open them during class, then review them again while you work through the practice exercises."
+        ],
+        "points": []
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "week-2-practice",
+      "title": "Hands-on practice: dependents and residency cases",
+      "type": "document",
+      "meta": "Hands-on practice",
+      "minutes": 60,
+      "kind": "check",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Hands-on practice",
+        "paragraphs": [
+         "Determine dependent eligibility and classify residency correctly using case studies. Apply every test to the facts in each case."
+        ],
+        "points": []
+       }
+      ],
+      "quiz": [
+       {
+        "question": "Which tests decide whether a person is a qualifying child or a qualifying relative?",
+        "answers": [
+         "Relationship, age, residency and support tests",
+         "Income, occupation and education tests",
+         "Location, language and employment tests"
+        ],
+        "correct": 0,
+        "hint": "Four tests from the Week 2 lesson — one of them is about support.",
+        "explanation": "Dependent status is decided by the relationship, age, residency and support tests. A qualifying child and a qualifying relative are distinguished by how those tests are met."
+       },
+       {
+        "question": "What does the Substantial Presence Test help determine?",
+        "answers": [
+         "A person's filing status",
+         "A person's residency status",
+         "A person's credit limit"
+        ],
+        "correct": 1,
+        "hint": "This week's second topic is about classifying the taxpayer.",
+        "explanation": "The Substantial Presence Test is one of the tools used to classify a person as a U.S. citizen, resident or nonresident — and residency status affects credits and filing eligibility."
+       },
+       {
+        "question": "Why classify residency before computing credits?",
+        "answers": [
+         "Software calculates credits automatically, so order does not matter",
+         "Because the preparer prefers it",
+         "Because residency status has an impact on credits and filing eligibility"
+        ],
+        "correct": 2,
+        "hint": "Week 2 links residency directly to two things on the return.",
+        "explanation": "Residency status affects both credit eligibility and whether — and how — a return is filed, so it must be classified correctly first."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "week-3-income",
+    "title": "Week 3 — Income, Part I",
+    "description": "Earned and unearned income, capital gains, and where each type of income goes on Form 1040.",
+    "lessons": [
+     {
+      "id": "earned-income",
+      "title": "Earned income: W-2 wages, tips and self-employment",
+      "type": "document",
+      "meta": "",
+      "minutes": 45,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Earned income",
+        "paragraphs": [
+         "Earned income is income from work — as an employee on Form W-2, in tips, or from self-employment (which returns in full in Week 6, Schedule C)."
+        ],
+        "points": [
+         "W-2 wages",
+         "Tips",
+         "Self-employment income"
+        ]
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "unearned-income",
+      "title": "Unearned income: interest, dividends, benefits and retirement distributions",
+      "type": "document",
+      "meta": "",
+      "minutes": 60,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Unearned income",
+        "paragraphs": [
+         "Unearned income arrives on information returns: interest on Form 1099-INT, dividends on Form 1099-DIV and retirement distributions on Form 1099-R, alongside unemployment compensation and Social Security benefits. Matching each document to its place on the return is the Week 3 habit to build."
+        ],
+        "points": [
+         "Interest — Form 1099-INT",
+         "Dividends — Form 1099-DIV",
+         "Unemployment compensation",
+         "Social Security benefits",
+         "Retirement distributions — Form 1099-R"
+        ]
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "capital-gains",
+      "title": "Capital gains",
+      "type": "document",
+      "meta": "",
+      "minutes": 30,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Capital gains",
+        "paragraphs": [
+         "Capital gains are reported as their own kind of income and flow into total income on the return like every other income type — in its proper place, from its proper documents."
+        ],
+        "points": []
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "income-reporting-mechanics",
+      "title": "Income reporting mechanics",
+      "type": "document",
+      "meta": "",
+      "minutes": 50,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Where income goes on Form 1040",
+        "paragraphs": [
+         "Every income type has a home on the form, and not all income is taxable. This lesson puts each document into its place on Form 1040 and separates taxable from non-taxable income."
+        ],
+        "points": [
+         "Where each kind of income goes on Form 1040",
+         "Understanding taxable vs. non-taxable income"
+        ]
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "week-3-slides-gross-income",
+      "title": "Slides: Gross Income",
+      "type": "document",
+      "meta": "PowerPoint slides",
+      "minutes": 20,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "https://docs.google.com/presentation/d/1fhKmP-q_7QtqzB4yKMf07A46vLcWvyiM/view",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Slides for this week",
+        "paragraphs": [
+         "These are the slides used in the live session. Open them during class, then review them again while you work through the practice exercises."
+        ],
+        "points": []
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "week-3-practice",
+      "title": "Hands-on practice: entering income and computing AGI",
+      "type": "document",
+      "meta": "Hands-on practice",
+      "minutes": 60,
+      "kind": "check",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Hands-on practice",
+        "paragraphs": [
+         "Input income into a sample return, then compute total income and AGI using mixed-income scenarios. Place each income item where it belongs before you total anything."
+        ],
+        "points": []
+       }
+      ],
+      "quiz": [
+       {
+        "question": "Which form reports interest income?",
+        "answers": [
+         "Form 1099-R",
+         "Form 1099-INT",
+         "Form 1099-DIV"
+        ],
+        "correct": 1,
+        "hint": "The letters after 1099 hint at the income type.",
+        "explanation": "Interest is reported on Form 1099-INT. Dividends are on Form 1099-DIV and retirement distributions on Form 1099-R."
+       },
+       {
+        "question": "Which form reports retirement distributions?",
+        "answers": [
+         "Form 1099-INT",
+         "Form W-2",
+         "Form 1099-R"
+        ],
+        "correct": 2,
+        "hint": "One of the unearned-income documents ends in R.",
+        "explanation": "Retirement distributions are reported on Form 1099-R."
+       },
+       {
+        "question": "In a mixed-income scenario, what is the correct order of work?",
+        "answers": [
+         "Place each income type where it belongs on the return, total the income, then work toward AGI",
+         "Compute AGI first and fit the income around it",
+         "Enter only earned income and ignore the rest"
+        ],
+        "correct": 0,
+        "hint": "Mechanics before totals — that is the Week 3 sequence.",
+        "explanation": "Income reporting mechanics come first: each item goes in its proper place, total income is computed, and AGI follows from there."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "week-4-deductions",
+    "title": "Week 4 — Deductions & Taxable Income",
+    "description": "Above-the-line deductions and AGI, the standard deduction, Schedule A itemizing, and computing the tax.",
+    "lessons": [
+     {
+      "id": "above-the-line-deductions",
+      "title": "Above-the-line deductions",
+      "type": "document",
+      "meta": "",
+      "minutes": 45,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Above-the-line deductions",
+        "paragraphs": [
+         "Above-the-line deductions are subtracted to reach Adjusted Gross Income (AGI) — they sit above the line that produces AGI, so they change the income figure itself, not just the tax computed from it."
+        ],
+        "points": [
+         "IRA contributions",
+         "Student loan interest",
+         "Educator expenses"
+        ]
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "adjustable-gross-income",
+      "title": "Adjusted Gross Income (AGI)",
+      "type": "document",
+      "meta": "",
+      "minutes": 30,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Calculating Adjusted Gross Income",
+        "paragraphs": [
+         "AGI is where the first half of the return becomes a single, decisive number: total income reduced by the above-the-line deductions. Many later figures key off AGI, which is why Week 4 calculates it before anything below the line."
+        ],
+        "points": []
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "standard-deduction",
+      "title": "Below the line: the standard deduction",
+      "type": "document",
+      "meta": "",
+      "minutes": 45,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Standard deduction",
+        "paragraphs": [
+         "Below the line, the standard deduction is subtracted from AGI on its way to taxable income. Eligibility and planning strategy decide how it applies to each taxpayer."
+        ],
+        "points": [
+         "Standard deduction eligibility and planning strategy"
+        ]
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "itemized-deductions",
+      "title": "Below the line: itemizing and Schedule A",
+      "type": "document",
+      "meta": "",
+      "minutes": 45,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Itemized deductions — Schedule A",
+        "paragraphs": [
+         "Taxpayers who itemize complete Schedule A. The Schedule A categories — medical expenses, mortgage interest, charitable contributions and the SALT deduction, subject to its limitation — are compared against the standard deduction, and the better result is chosen."
+        ],
+        "points": [
+         "Medical expenses",
+         "Mortgage interest",
+         "Charitable contributions",
+         "SALT limitation"
+        ]
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "taxable-income-and-tax",
+      "title": "Taxable income and computing the tax",
+      "type": "document",
+      "meta": "",
+      "minutes": 30,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Understanding the taxable income calculation",
+        "paragraphs": [
+         "After deductions, the return reaches taxable income — and then the tax itself is computed, either from the Tax Table or from the Tax Computation Worksheet, depending on the taxpayer's situation."
+        ],
+        "points": [
+         "Tax Table",
+         "Tax Computation Worksheet"
+        ]
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "week-4-slides-deductions",
+      "title": "Slides: Deductions",
+      "type": "document",
+      "meta": "PowerPoint slides",
+      "minutes": 20,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "https://docs.google.com/presentation/d/1tm8VYlH5xvq_KaBr2oWTM9nQT6ObsPvd/view",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Slides for this week",
+        "paragraphs": [
+         "These are the slides used in the live session. Open them during class, then review them again while you work through the practice exercises."
+        ],
+        "points": []
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "week-4-practice",
+      "title": "Hands-on practice: itemize or not, and complete Schedule A",
+      "type": "document",
+      "meta": "Hands-on practice",
+      "minutes": 60,
+      "kind": "check",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Hands-on practice",
+        "paragraphs": [
+         "Decide whether to itemize and complete Schedule A. Build AGI first, then compare the standard deduction with the itemized total."
+        ],
+        "points": []
+       }
+      ],
+      "quiz": [
+       {
+        "question": "How is AGI calculated?",
+        "answers": [
+         "Total income minus below-the-line deductions",
+         "Total income plus itemized deductions",
+         "Total income minus above-the-line deductions"
+        ],
+        "correct": 2,
+        "hint": "Above-the-line deductions are the ones this lesson is named after.",
+        "explanation": "AGI is total income reduced by the above-the-line deductions — such as IRA contributions, student loan interest and educator expenses."
+       },
+       {
+        "question": "When deciding whether to itemize, what do you compare?",
+        "answers": [
+         "The standard deduction against the Schedule A itemized total",
+         "Tax software defaults against last year's return",
+         "The taxpayer's age against the filing status"
+        ],
+        "correct": 0,
+        "hint": "Week 4 practice is one decision, made with two numbers.",
+        "explanation": "The decision is the standard deduction versus the total of Schedule A deductions — medical expenses, mortgage interest, charitable contributions and SALT (subject to its limitation)."
+       },
+       {
+        "question": "What limits the SALT deduction on Schedule A?",
+        "answers": [
+         "Nothing — it is unlimited",
+         "A statutory limitation applies to it",
+         "Only mortgage interest counts toward it"
+        ],
+        "correct": 1,
+        "hint": "The syllabus singles SALT out with one word.",
+        "explanation": "SALT is subject to a limitation. It is one of the Schedule A categories, and the limitation must be applied when completing Schedule A."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "week-5-credits",
+    "title": "Week 5 — Tax Credits",
+    "description": "Refundable vs. nonrefundable credits, child and family credits, EITC, education credits and other common credits.",
+    "lessons": [
+     {
+      "id": "understanding-credits",
+      "title": "Understanding tax credits",
+      "type": "document",
+      "meta": "",
+      "minutes": 30,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Tax credits",
+        "paragraphs": [
+         "A credit is not a deduction: a deduction reduces income, while a credit reduces the tax itself. Whether a credit is refundable or nonrefundable decides how far that reduction can go — to zero tax, or beyond it into a refund."
+        ],
+        "points": [
+         "Tax credit vs. tax deduction",
+         "Refundable vs. nonrefundable credits",
+         "How credits affect tax liability and refunds"
+        ]
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "child-family-credits",
+      "title": "Child and family credits",
+      "type": "document",
+      "meta": "",
+      "minutes": 45,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Child & family credits",
+        "paragraphs": [
+         "The child and family credits build on the Week 2 dependent tests. The qualifying-child and qualifying-dependent rules decide who the credits can attach to."
+        ],
+        "points": [
+         "Child Tax Credit (CTC)",
+         "Additional Child Tax Credit (ACTC)",
+         "Credit for Other Dependents (ODC)",
+         "Child and Dependent Care Credit",
+         "Qualifying-child and qualifying-dependent rules"
+        ]
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "eitc",
+      "title": "Earned Income Tax Credit (EITC)",
+      "type": "document",
+      "meta": "",
+      "minutes": 45,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Earned Income Tax Credit",
+        "paragraphs": [
+         "The EITC has its own eligibility system: earned income, qualifying-child rules, age and residency requirements, and an investment-income limitation — including the rules for claiming it without a qualifying child, and the common problems that cause claims to fail."
+        ],
+        "points": [
+         "Earned Income Tax Credit (EITC)",
+         "Earned-income requirements",
+         "Qualifying-child rules",
+         "Age and residency requirements",
+         "Investment-income limitation",
+         "EITC without a qualifying child",
+         "Common EITC eligibility problems"
+        ]
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "education-credits",
+      "title": "Education credits: AOTC and LLC",
+      "type": "document",
+      "meta": "",
+      "minutes": 30,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Education credits",
+        "paragraphs": [
+         "Form 1098-T documents tuition and related expenses. The American Opportunity Tax Credit and the Lifetime Learning Credit are compared on qualified education expenses, so the right credit is claimed for each student."
+        ],
+        "points": [
+         "American Opportunity Tax Credit (AOTC)",
+         "Lifetime Learning Credit (LLC)",
+         "Form 1098-T",
+         "Qualified education expenses",
+         "Comparing AOTC and LLC"
+        ]
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "other-credits",
+      "title": "Other common credits",
+      "type": "document",
+      "meta": "",
       "minutes": 20,
       "kind": "lesson",
       "videoUrl": "",
       "fileUrl": "",
       "allowDownload": false,
-      "sections": [],
+      "sections": [
+       {
+        "title": "Other common credits",
+        "paragraphs": [
+         "Two more credits round out the week: the Premium Tax Credit and the Retirement Savings Contributions Credit (Saver's Credit)."
+        ],
+        "points": [
+         "Premium Tax Credit (PTC)",
+         "Retirement Savings Contributions Credit (Saver's Credit)"
+        ]
+       }
+      ],
       "quiz": []
      },
      {
-      "id": "review-list",
-      "title": "Final return review checklist",
-      "type": "download",
-      "meta": "Template · 820 KB",
-      "minutes": 15,
+      "id": "week-5-slides-credits",
+      "title": "Slides: Tax Credits",
+      "type": "document",
+      "meta": "PowerPoint slides",
+      "minutes": 20,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "https://docs.google.com/presentation/d/1SCjPjjNCkQCMkwWedjejoFqVrYrilBc0/view",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Slides for this week",
+        "paragraphs": [
+         "These are the slides used in the live session. Open them during class, then review them again while you work through the practice exercises."
+        ],
+        "points": []
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "week-5-practice",
+      "title": "Hands-on practice: matching credits to taxpayers",
+      "type": "document",
+      "meta": "Hands-on practice",
+      "minutes": 45,
+      "kind": "check",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Hands-on practice",
+        "paragraphs": [
+         "Determine which credits taxpayers qualify for using multiple family and income scenarios. Test every requirement before you claim anything."
+        ],
+        "points": []
+       }
+      ],
+      "quiz": [
+       {
+        "question": "What is the difference between a refundable and a nonrefundable credit?",
+        "answers": [
+         "Refundable credits can reduce tax below zero; nonrefundable credits only reduce tax owed",
+         "Refundable credits are larger by law",
+         "Nonrefundable credits are paid in cash"
+        ],
+        "correct": 0,
+        "hint": "Refundable and nonrefundable decide how far a credit can go.",
+        "explanation": "A nonrefundable credit can only reduce the tax liability. A refundable credit can reduce it to zero and pay the remainder as a refund — which is how credits affect both liability and refunds."
+       },
+       {
+        "question": "Which group contains the Child Tax Credit, Additional Child Tax Credit and Credit for Other Dependents?",
+        "answers": [
+         "Education credits",
+         "Child and family credits",
+         "Retirement credits"
+        ],
+        "correct": 1,
+        "hint": "The names themselves give the family away.",
+        "explanation": "CTC, ACTC and ODC are the child and family credits, claimed under the qualifying-child and qualifying-dependent rules from Week 2."
+       },
+       {
+        "question": "Which requirement belongs to the Earned Income Tax Credit?",
+        "answers": [
+         "Home ownership",
+         "Investment income above any amount",
+         "Earned-income requirements"
+        ],
+        "correct": 2,
+        "hint": "The credit is named after earned income — start there.",
+        "explanation": "The EITC requires earned income, and also applies qualifying-child rules, age and residency requirements, and an investment-income limitation."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "week-6-schedule-c",
+    "title": "Week 6 — Schedule C: Self-Employment Income",
+    "description": "Who files Schedule C, business expenses, depreciation basics, net profit and self-employment tax.",
+    "lessons": [
+     {
+      "id": "who-files-schedule-c",
+      "title": "Who files Schedule C",
+      "type": "document",
+      "meta": "",
+      "minutes": 30,
       "kind": "lesson",
       "videoUrl": "",
       "fileUrl": "",
       "allowDownload": false,
-      "sections": [],
+      "sections": [
+       {
+        "title": "Reporting self-employment income",
+        "paragraphs": [
+         "Week 3 introduced self-employment income as earned income. Week 6 is where it is reported in full: Schedule C is the schedule for reporting business income."
+        ],
+        "points": [
+         "Who files Schedule C",
+         "Reporting business income"
+        ]
+       }
+      ],
       "quiz": []
      },
      {
-      "id": "assessment",
-      "title": "Final knowledge check",
+      "id": "business-expenses",
+      "title": "Business expenses on Schedule C",
       "type": "document",
-      "meta": "Assessment · 20 questions",
+      "meta": "",
+      "minutes": 60,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Business expenses",
+        "paragraphs": [
+         "Schedule C deductions are the ordinary costs of running the business. This lesson works through home office and vehicle expenses, supplies, travel and meals, and the basics of depreciation."
+        ],
+        "points": [
+         "Home office expenses",
+         "Vehicle expenses",
+         "Supplies",
+         "Travel and meals",
+         "Depreciation basics"
+        ]
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "net-profit-se-tax",
+      "title": "Net profit and self-employment tax",
+      "type": "document",
+      "meta": "",
+      "minutes": 30,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Net profit and self-employment tax",
+        "paragraphs": [
+         "Business income minus business expenses is net profit — the figure the rest of the return, and the self-employment tax overview, are built on."
+        ],
+        "points": [
+         "Net profit and self-employment tax overview"
+        ]
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "week-6-slides-schedule-c",
+      "title": "Slides: Schedule C",
+      "type": "document",
+      "meta": "PowerPoint slides",
+      "minutes": 15,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "https://docs.google.com/presentation/d/1sWiJBQzQJ2bozHOYL7rMFr8vHxWCZmt3/view",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Slides for this week",
+        "paragraphs": [
+         "These are the slides used in the live session. Open them during class, then review them again while you work through the practice exercises."
+        ],
+        "points": []
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "week-6-practice",
+      "title": "Hands-on practice: prepare a simplified Schedule C",
+      "type": "document",
+      "meta": "Hands-on practice",
+      "minutes": 60,
+      "kind": "check",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Hands-on practice",
+        "paragraphs": [
+         "Prepare a simplified Schedule C using a case study: report the business income, sort the expenses, and arrive at net profit."
+        ],
+        "points": []
+       }
+      ],
+      "quiz": [
+       {
+        "question": "What does Schedule C report?",
+        "answers": [
+         "W-2 wages from an employer",
+         "Self-employment business income and expenses",
+         "Retirement distributions"
+        ],
+        "correct": 1,
+        "hint": "Week 6 is named after one schedule.",
+        "explanation": "Schedule C reports self-employment business income and its expenses, for the people who file it."
+       },
+       {
+        "question": "How is net profit determined on Schedule C?",
+        "answers": [
+         "Business income minus business expenses",
+         "Business income plus depreciation",
+         "Total income from every source"
+        ],
+        "correct": 0,
+        "hint": "Net means what is left after costs.",
+        "explanation": "Net profit is business income minus business expenses — the result the self-employment tax overview is built on."
+       },
+       {
+        "question": "Which items are Schedule C business expenses covered this week?",
+        "answers": [
+         "Home office, vehicle expenses, supplies, travel and meals, and depreciation basics",
+         "Mortgage interest on a personal home only",
+         "Child care for the taxpayer's children"
+        ],
+        "correct": 0,
+        "hint": "Think like the business owner — where did the money go?",
+        "explanation": "Home office expenses, vehicle expenses, supplies, travel and meals, and depreciation basics are the Week 6 expense categories."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "week-7-state-amendments",
+    "title": "Week 7 — State Tax Returns & Amendments",
+    "description": "Federal vs. state returns, residency-based state filing, allocation, and amending with Form 1040-X.",
+    "lessons": [
+     {
+      "id": "state-returns",
+      "title": "State tax returns",
+      "type": "document",
+      "meta": "",
+      "minutes": 60,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "State returns",
+        "paragraphs": [
+         "A state return is not a copy of the federal return: residency decides whether a full-year, part-year or nonresident state return is filed, and income is allocated between states in multi-state situations."
+        ],
+        "points": [
+         "Differences between federal and state returns",
+         "Full-year, part-year and nonresident state returns",
+         "State income allocation basics",
+         "Common multi-state situations"
+        ]
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "amended-returns",
+      "title": "Amended returns — Form 1040-X",
+      "type": "document",
+      "meta": "",
+      "minutes": 45,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Amended returns",
+        "paragraphs": [
+         "When a filed return is wrong, Form 1040-X amends it — within the statute of limitations, for the common amendment cases, with a proper explanation of what changed. Federal and state amendments are prepared together, consistently."
+        ],
+        "points": [
+         "When to amend",
+         "Statute of limitations",
+         "Common amendment cases",
+         "How to prepare amended federal and state returns",
+         "Writing a proper explanation of changes"
+        ]
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "week-7-slides-state",
+      "title": "Slides: State Income Tax",
+      "type": "document",
+      "meta": "PowerPoint slides",
+      "minutes": 15,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "https://docs.google.com/presentation/d/1QFv7C26d4dpszArLACAAz-1DzvaLM0DK/view",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Slides for this week",
+        "paragraphs": [
+         "These are the slides used in the live session. Open them during class, then review them again while you work through the practice exercises."
+        ],
+        "points": []
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "week-7-practice",
+      "title": "Hands-on practice: complete a sample amendment",
+      "type": "document",
+      "meta": "Hands-on practice",
+      "minutes": 60,
+      "kind": "check",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Hands-on practice",
+        "paragraphs": [
+         "Complete a sample amendment scenario: decide the correct state filing type, prepare the amendment, and write the explanation of changes."
+        ],
+        "points": []
+       }
+      ],
+      "quiz": [
+       {
+        "question": "Which form is used to amend a federal return?",
+        "answers": [
+         "Form 1040",
+         "Schedule A",
+         "Form 1040-X"
+        ],
+        "correct": 2,
+        "hint": "The amended-return form has its own number and letter.",
+        "explanation": "Form 1040-X is the amended return. Week 7 covers when to amend, the statute of limitations, and how to prepare amended federal and state returns."
+       },
+       {
+        "question": "A taxpayer who lived in a state for only part of the year generally files which kind of state return?",
+        "answers": [
+         "A part-year state return",
+         "No state return at all",
+         "A full-year return for every state"
+        ],
+        "correct": 0,
+        "hint": "State returns follow residency — full-year, part-year or nonresident.",
+        "explanation": "State filing follows residency: full-year, part-year and nonresident returns are different filings, with income allocated between states where necessary."
+       },
+       {
+        "question": "What must accompany an amended return?",
+        "answers": [
+         "A new W-2 from every employer",
+         "A proper explanation of the changes",
+         "A second filing status"
+        ],
+        "correct": 1,
+        "hint": "The IRS needs to know what changed — and why.",
+        "explanation": "A proper explanation of changes is part of preparing an amended return, federal and state."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "week-8-full-practice",
+    "title": "Week 8 — Full Practice & Simulation",
+    "description": "A complete mock federal and state return, professional review, error detection and final Q&A.",
+    "lessons": [
+     {
+      "id": "full-mock-return",
+      "title": "Full practice: complete mock federal and state returns",
+      "type": "document",
+      "meta": "",
+      "minutes": 90,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "The full simulation",
+        "paragraphs": [
+         "Everything converges: prepare a complete mock federal return and the corresponding state return, reviewing income, deductions and credits the way you would for a real client."
+        ],
+        "points": [
+         "Complete mock federal tax return",
+         "Corresponding state return",
+         "Review income, deductions and credits"
+        ]
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "error-detection-review",
+      "title": "Error detection and professional review",
+      "type": "document",
+      "meta": "",
+      "minutes": 45,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Professional review",
+        "paragraphs": [
+         "A prepared return is not a finished return. This lesson reviews the work like a professional: hunting errors, remembering the common preparer mistakes, and applying due diligence reminders before anything is filed."
+        ],
+        "points": [
+         "Error detection and professional review",
+         "Common preparer mistakes",
+         "Due diligence reminders"
+        ]
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "final-qa-strategy",
+      "title": "Final Q&A and practical strategy",
+      "type": "document",
+      "meta": "",
+      "minutes": 30,
+      "kind": "lesson",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Final Q&A and practical strategy",
+        "paragraphs": [
+         "Close the course by putting the eight weeks together: your remaining questions answered, and a practical strategy for applying the workflow — intake facts, correct classification, careful entry, professional review — in your first real preparations."
+        ],
+        "points": []
+       }
+      ],
+      "quiz": []
+     },
+     {
+      "id": "week-8-practice",
+      "title": "Hands-on practice: mock return review",
+      "type": "document",
+      "meta": "Hands-on practice",
+      "minutes": 60,
+      "kind": "check",
+      "videoUrl": "",
+      "fileUrl": "",
+      "allowDownload": false,
+      "sections": [
+       {
+        "title": "Hands-on practice",
+        "paragraphs": [
+         "In your mock-return review, check income, deductions and credits against the source documents, detect errors, and apply due diligence before you call the return done."
+        ],
+        "points": []
+       }
+      ],
+      "quiz": [
+       {
+        "question": "What does a professional review of a completed return check?",
+        "answers": [
+         "Only that the software accepted the entries",
+         "Income, deductions and credits against the source documents, with error detection",
+         "Only the refund amount"
+        ],
+        "correct": 1,
+        "hint": "Week 8 is the review week, not the entry week.",
+        "explanation": "Professional review means error detection across income, deductions and credits — checking the return against the documents, and watching for common preparer mistakes."
+       },
+       {
+        "question": "What is due diligence in the Week 8 workflow?",
+        "answers": [
+         "Filing faster by skipping checks",
+         "Careful verification of facts and documents before filing",
+         "Asking the software to verify itself"
+        ],
+        "correct": 1,
+        "hint": "Due diligence is the reminder that closes the course.",
+        "explanation": "Due diligence means verifying the facts and supporting documents before filing — the habit that prevents the common preparer mistakes Week 8 warns about."
+       }
+      ]
+     },
+     {
+      "id": "mitr-final-exam",
+      "title": "Mastering the Individual Tax Return — Final exam",
+      "type": "document",
+      "meta": "Final exam",
       "minutes": 0,
       "kind": "final",
       "videoUrl": "",
       "fileUrl": "",
       "allowDownload": false,
-      "sections": [],
+      "sections": [
+       {
+        "title": "Final exam",
+        "paragraphs": [
+         "This exam covers the whole course: Form 1040 foundations, dependents and residency, income, deductions and AGI, credits, Schedule C, state returns and amendments. You pass with a score of 80% or higher."
+        ],
+        "points": []
+       }
+      ],
       "quiz": [
        {
-        "question": "Which combination must be satisfied before this course can be marked fully complete?",
+        "question": "Before preparing an individual return, which two things must be determined from the taxpayer's facts?",
         "answers": [
-         "Opening every lesson once",
-         "Completing the content, required study time, and final exam",
-         "Completing only the final exam"
+         "Filing requirement and proper filing status",
+         "Refund size and software brand",
+         "State of residence and bank"
         ],
-        "correct": 1
+        "correct": 0,
+        "hint": "Week 1 practice starts here.",
+        "explanation": "Every scenario in Week 1 practice begins by determining whether a return must be filed and which of the five filing statuses applies."
+       },
+       {
+        "question": "Which tests distinguish a qualifying child from a qualifying relative?",
+        "answers": [
+         "Relationship, age, residency and support tests",
+         "Income and occupation tests only",
+         "Education and language tests"
+        ],
+        "correct": 0,
+        "hint": "Four tests, from Week 2.",
+        "explanation": "Relationship, age, residency and support tests decide dependent eligibility — and they feed the child and family credits in Week 5."
+       },
+       {
+        "question": "How is Adjusted Gross Income reached?",
+        "answers": [
+         "Subtracting itemized deductions from tax",
+         "Subtracting above-the-line deductions from total income",
+         "Adding credits to total income"
+        ],
+        "correct": 1,
+        "hint": "Above the line, below the line — which side reaches AGI?",
+        "explanation": "AGI is total income minus above-the-line deductions such as IRA contributions, student loan interest and educator expenses."
+       },
+       {
+        "question": "How does a refundable credit differ from a nonrefundable credit?",
+        "answers": [
+         "It can reduce tax below zero and be refunded; a nonrefundable credit only reduces tax owed",
+         "It is claimed on Schedule A",
+         "It never affects a refund"
+        ],
+        "correct": 0,
+        "hint": "Credits affect liability and refunds differently.",
+        "explanation": "Nonrefundable credits only reduce tax liability. Refundable credits can reduce it to zero and pay the remainder as a refund."
+       },
+       {
+        "question": "What does Schedule C net profit represent?",
+        "answers": [
+         "Gross wages from employment",
+         "Business income minus business expenses",
+         "Total income from all sources combined"
+        ],
+        "correct": 1,
+        "hint": "Net means after expenses.",
+        "explanation": "On Schedule C, net profit is business income minus business expenses — home office, vehicle, supplies, travel and meals, and depreciation among them."
+       },
+       {
+        "question": "Which form amends a previously filed federal return?",
+        "answers": [
+         "Form 1040-X",
+         "Schedule C",
+         "Form 1099-R"
+        ],
+        "correct": 0,
+        "hint": "Week 7's form has an X in its name.",
+        "explanation": "Form 1040-X amends a federal return — prepared with a proper explanation of changes, within the statute of limitations, alongside any state amendment."
        }
       ]
      }
